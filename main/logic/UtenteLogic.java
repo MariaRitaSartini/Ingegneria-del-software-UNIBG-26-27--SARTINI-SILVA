@@ -30,8 +30,6 @@ public class UtenteLogic {
 	public String telNegozio;
 			
 
-	public Cliente c1;
-	public Commerciante c2;
 	public NegozioLogic nl;
 	
 	// Unica istanza della classe
@@ -50,7 +48,7 @@ public class UtenteLogic {
 	         ResultSet rs = st.executeQuery(query)) {
 
 	        if (rs.next()) {
-	            this.id=rs.getInt(1);
+	            this.id=rs.getInt(1)+1;
 	            System.out.println("IL MASSIMO ID UTENTE è: "+ this.id);
 	        }else {
 	        	this.id=0;
@@ -73,17 +71,16 @@ public class UtenteLogic {
         return instance;
     }
 	
+    
+    //GETTER
+    
 	
 	
 	//-----------------------------------------------------------------------------------------
 	//------------------------METODO DI CREAZIONE DEL CLIENTE----------------------------------
 	//-----------------------------------------------------------------------------------------
 	public void createCliente(String name, String surname, String email, String address, String telefono, String username, String pw) {
-		//creazione dell'utente e impostazione dei suoi campi di username e pw
-		c1=new Cliente(name, surname, email, address, telefono, id);
-		c1.setUsername(username);
-		c1.setPw(pw);
-		
+				
 		//AGGIUNTA NEL DATABASE
 		try {
 				Connection conn = DriverManager.getConnection(DB_URL); 
@@ -104,7 +101,7 @@ public class UtenteLogic {
 				 
 				//chiusura connessione 
 				conn.close();
-				System.out.println("Il tuo ID è: = "+ c1.id);
+				System.out.println("Il tuo ID è: = "+ this.id);
 				} catch (SQLException e) {
 				  System.out.println(e.getMessage());
 				}
@@ -117,8 +114,6 @@ public class UtenteLogic {
 	//------------------------METODO DI CREAZIONE DEL COMMERCIANTE-----------------------------
 	//-----------------------------------------------------------------------------------------
 	public void createCommerciante(String name, String surname, String email, String address, String telefono, String username, String pw) {
-		//creazione del commerciante e impostazione dei suoi campi
-		c2=new Commerciante(name, surname, email, address, telefono, id);
 		
 		//AGGIUNTA NEL DATABASE
 				try {
@@ -138,7 +133,7 @@ public class UtenteLogic {
 						Statement st = conn.createStatement();
 						st.executeUpdate(query);
 						
-						System.out.println("Il tuo ID è: "+c2.id);
+						System.out.println("Il tuo ID è: "+ this.id);
 						
 						//chiusura connessione 
 						conn.close();
@@ -146,9 +141,14 @@ public class UtenteLogic {
 						  System.out.println(e.getMessage());
 						}
 				
-		c2.myNegozio= nl.createNegozio(c2, nomeNegozio, cat, emailNegozio, telNegozio);
+		nl.createNegozio(this.id, nomeNegozio, cat, emailNegozio, telNegozio);
 		id++;
 		
+	}
+	
+	//METODO CREAZIONE PRODOTTO
+	public void creaProdotto(int idNegozio, String nomeProd, String descrizione, double prezzo, int quantity) {
+		nl.creaProdotto(idNegozio, nomeProd, descrizione, prezzo, quantity);
 	}
 	
 	//-----------------------------------------------------------------------------------------
@@ -157,6 +157,8 @@ public class UtenteLogic {
 		public void eliminaUtente(int idUtente) {
 			
 			try {
+				System.out.println("CHIAMO METODO ELIMINAZIONE NEGOZIO");
+				nl.eliminaProprietario(idUtente);
 				String query = "DELETE FROM UTENTI WHERE ID = " + idUtente;
 
 				Connection conn = DriverManager.getConnection(DB_URL); 
@@ -164,11 +166,10 @@ public class UtenteLogic {
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
 				
-				nl.eliminaProprietario(idUtente);
 				
 				//chiusura connessione 
 				conn.close();
-				System.out.println("utente eliminato");
+				id--;
 				
 			}catch (SQLException e) {
 			  System.out.println(e.getMessage());
