@@ -83,25 +83,39 @@ public class UtenteLogic {
 				
 		//AGGIUNTA NEL DATABASE
 		try {
-				Connection conn = DriverManager.getConnection(DB_URL); 
+				Connection conn = DriverManager.getConnection(DB_URL);
 				
-				//query
-				String query= "INSERT INTO UTENTI "+"(NOME, COGNOME, EMAIL, DOMICILIO, TELEFONO, USERNAME, PASSWORD, ID) " +
-			            "VALUES ('" +
-			            name + "', '" +
-			            surname + "', '" +
-			            email + "', '" +
-			            address + "', '" +
-			            telefono + "', '" +
-			            username + "', '" +
-			            pw + "', '" +
-			            id + "')";
+				//CHECK DI NON ESISTENZA DEL NOME UTENTE 
+				String query= "SELECT EXISTS (SELECT 1 FROM UTENTI WHERE USERNAME = '" + username + "')";
 				Statement st = conn.createStatement();
-				st.executeUpdate(query);
+				ResultSet rs = st.executeQuery(query);
+				
+				 if (rs.next()) {
+				     boolean esiste = rs.getBoolean(1);
+
+				     if (esiste) {
+				            System.out.println("Username già utilizzato!");
+				     } else {
+				    	//query
+							query= "INSERT INTO UTENTI "+"(NOME, COGNOME, EMAIL, DOMICILIO, TELEFONO, USERNAME, PASSWORD, ID) " +
+						            "VALUES ('" +
+						            name + "', '" +
+						            surname + "', '" +
+						            email + "', '" +
+						            address + "', '" +
+						            telefono + "', '" +
+						            username + "', '" +
+						            pw + "', '" +
+						            id + "')";
+							st.executeUpdate(query);
+							System.out.println("Il tuo ID è: = "+ this.id);
+				     }
+				  }
+				
 				 
 				//chiusura connessione 
 				conn.close();
-				System.out.println("Il tuo ID è: = "+ this.id);
+				
 				} catch (SQLException e) {
 				  System.out.println(e.getMessage());
 				}
@@ -117,23 +131,36 @@ public class UtenteLogic {
 		
 		//AGGIUNTA NEL DATABASE
 				try {
-						Connection conn = DriverManager.getConnection(DB_URL); 
-						
-						//query
-						String query= "INSERT INTO UTENTI "+"(NOME, COGNOME, EMAIL, DOMICILIO, TELEFONO, USERNAME, PASSWORD, ID) " +
-					            "VALUES ('" +
-					            name + "', '" +
-					            surname + "', '" +
-					            email + "', '" +
-					            address + "', '" +
-					            telefono + "', '" +
-					            username + "', '" +
-					            pw + "', '" +
-					            id + "')";
+						Connection conn = DriverManager.getConnection(DB_URL);
+						//CHECK DI NON ESISTENZA DEL NOME UTENTE 
+						String query= "SELECT EXISTS (SELECT 1 FROM UTENTI WHERE USERNAME = '" + username + "')";
 						Statement st = conn.createStatement();
-						st.executeUpdate(query);
+						ResultSet rs = st.executeQuery(query);
 						
-						System.out.println("Il tuo ID è: "+ this.id);
+						 if (rs.next()) {
+						     boolean esiste = rs.getBoolean(1);
+
+						     if (esiste) {
+						            System.out.println("Username già utilizzato!");
+						     } else {
+						    	//query
+									query= "INSERT INTO UTENTI "+"(NOME, COGNOME, EMAIL, DOMICILIO, TELEFONO, USERNAME, PASSWORD, ID) " +
+								            "VALUES ('" +
+								            name + "', '" +
+								            surname + "', '" +
+								            email + "', '" +
+								            address + "', '" +
+								            telefono + "', '" +
+								            username + "', '" +
+								            pw + "', '" +
+								            id + "')";
+									st = conn.createStatement();
+									st.executeUpdate(query);
+									
+									System.out.println("Il tuo ID è: "+ this.id);
+						     }
+						  }
+						
 						
 						//chiusura connessione 
 						conn.close();
@@ -144,6 +171,53 @@ public class UtenteLogic {
 		nl.createNegozio(this.id, nomeNegozio, cat, emailNegozio, telNegozio);
 		id++;
 		
+	}
+	
+	//-----------------------------------------------------------------------------------------
+	//----------------------------------METODO DI LOGIN----------------------------------------
+	//-----------------------------------------------------------------------------------------
+	public int login(String nomeUtente, String password) {
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL);
+			
+			String query= "SELECT PASSWORD FROM UTENTI WHERE USERNAME = '" + nomeUtente + "'";
+			Statement st = conn.createStatement();
+			ResultSet rs = st.executeQuery(query);
+			
+			if (rs.next()) {
+		        String pw = rs.getString("PASSWORD");
+		        if(pw.equals(password)) {
+		        	query= "SELECT ID FROM UTENTI WHERE USERNAME = '" + nomeUtente + "'";
+					st = conn.createStatement();
+					rs = st.executeQuery(query);
+					int result=rs.getInt("ID");
+					
+					//chiusura connessione 
+					conn.close();
+					
+					return result;
+		        }else {
+		        	System.out.println("Password inesatta");
+		        	
+		        	//chiusura connessione 
+					conn.close();
+					
+		        	return -1;
+		        }
+		    } else {
+		        System.out.println("Utente non trovato");
+		        
+		      //chiusura connessione 
+				conn.close();
+				
+		        return -2;
+		    }
+			
+			
+			} catch (SQLException e) {
+			  System.out.println(e.getMessage());
+			  return -3;
+			}
 	}
 	
 	//METODO CREAZIONE PRODOTTO

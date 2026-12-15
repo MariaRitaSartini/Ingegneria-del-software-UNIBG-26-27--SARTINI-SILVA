@@ -17,7 +17,8 @@ public class App {
 		while(true) {
 			System.out.println("inserisci 1 per creare un nuovo profilo, 2 per eliminarne uno, "
 					+ "3 per cercare un negozio, 4 per effettuare un ordine, 5 per "
-					+ "aggiungere prodotti al carrello, 6 per rimuovere prodotti dal carrello");
+					+ "aggiungere prodotti al carrello, 6 per rimuovere prodotti dal carrello, "
+					+ "7 per login ad un account");
 			i=new Scanner(System.in).nextInt();
 			if(i==1) {
 				System.out.println("inserisci 1 per creare un profilo utente, 2 per creare un profilo negozio");
@@ -123,7 +124,16 @@ public class App {
 				System.out.println("Inserisci quantità da rimuovere");
 				quantity = new Scanner(System.in).nextInt();
 				nl.rimuoviProdotto(idProdotto, quantity);
-			}		
+			}else if(i==7) {
+				int idUtente;
+				String nomeUtente, passw;
+				System.out.println("inserisci nome utente");
+				nomeUtente = new Scanner(System.in).nextLine();
+				System.out.println("inserisci password");
+				passw = new Scanner(System.in).nextLine();
+				idUtente=u.login(nomeUtente, passw);
+				System.out.println("IL TUO ID UTENTE è: "+idUtente);
+			}	
 			
 			u.print();
 		}
