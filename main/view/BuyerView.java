@@ -2,9 +2,7 @@ package view;
 
 import java.util.Scanner;
 
-import logic.NegozioLogic;
-import logic.ProdottoLogic;
-import logic.UtenteLogic;
+import logic.Logic;
 
 public class BuyerView implements View{
 	
