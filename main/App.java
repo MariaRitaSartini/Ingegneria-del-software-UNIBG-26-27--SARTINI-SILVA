@@ -160,7 +160,7 @@ public class App {
 				}else if(feedback==4) {
 					view.ricercaNegozio();
 				}else if(feedback==5) {
-					view.aggiungiProdotto();
+					//view.aggiungiProdotto();
 				}
 			}else if(result==2){
 				VendorView view= new VendorView();
