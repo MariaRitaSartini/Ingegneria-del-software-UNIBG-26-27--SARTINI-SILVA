@@ -198,7 +198,7 @@ public class Logic {
 		    }
 		    
 		  //SET CATEGORIA
-		    public void setCategoria(int id, Categoria categoria) {
+		    public void setCategoria(int id, Object categoria) {
 		    	nl.setCategoria(id, categoria);
 		    }
 		    

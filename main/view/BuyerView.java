@@ -22,62 +22,14 @@ public class BuyerView implements View{
 	
 	//METODO DI REGISTRAZIONE AL SISTEMA
 	@Override
-	public void register() {
-		String name;
-		String surname;
-		String email;
-		String address;
-		String telefono;
-		String username;
-		String pw;
-		
-		System.out.println("inserisci nome");
-		name = new Scanner(System.in).nextLine();
-		
-		System.out.println("inserisci cognome");
-		surname = new Scanner(System.in).nextLine();
-		
-		System.out.println("inserisci email");
-		email = new Scanner(System.in).nextLine();
-		
-		System.out.println("inserisci indirizzo");
-		address = new Scanner(System.in).nextLine();
-		
-		System.out.println("inserisci telefono");
-		telefono = new Scanner(System.in).nextLine();
-		
-		System.out.println("inserisci username");
-		username = new Scanner(System.in).nextLine();
-		
-		System.out.println("inserisci password");
-		pw = new Scanner(System.in).nextLine();
-		
+	public void register(String name, String surname,String email, String address, String telefono, String username, String pw) {		
 		log.createCliente(name, surname, email, address, telefono, username, pw);
-		
 	}
 	
 	//METODO DI LOG IN AL SISTEMA
 	@Override
-	public void logIn() {
-		
-		String username, pw;
-		System.out.println("inserisci username");
-		username = new Scanner(System.in).nextLine();
-		
-		System.out.println("inserisci password");
-		pw = new Scanner(System.in).nextLine();
-		int answer=log.login(username, pw);
-		if(answer==-1) {
-			System.out.println("Password inesatta");
-		}else if(answer==-2) {
-			System.out.println("Utente non trovato, procedi alla registrazione");
-		}else if(answer==-3) {
-			System.out.println("Errore lettura database");
-		}else {
-			this.client.id=answer;
-			System.out.println("Il tuo id è: "+answer);
-		}
-		
+	public int logIn(String username, String pw) {
+		return log.login(username, pw);
 	}
 	
 	//METODO DI APERTURA AREA PERSONALE
@@ -93,33 +45,19 @@ public class BuyerView implements View{
 
 	//METODO MODIFICA AREA PERSONALE
 	@Override
-	public void update() {
-		System.out.println("Cosa vuoi modificare?: 1-nome, 2-cognome, 3-email, 4-telefono, 5-domicilio, 6-username");
-		int feedback = new Scanner(System.in).nextInt();
-		if(feedback==1) {
-			System.out.println("Inserisci nuovo Nome");
-			String nome= new Scanner(System.in).nextLine();
-			log.setNomeUtente(client.id, nome);
-		}else if(feedback==2) {
-			System.out.println("Inserisci nuovo Cognome");
-			String cognome= new Scanner(System.in).nextLine();
-			log.setCognome(client.id, cognome);
-		}else if(feedback==3) {
-			System.out.println("Inserisci nuova Email");
-			String email= new Scanner(System.in).nextLine();
-			log.setEmailUtente(client.id, email);
-		}else if(feedback==4) {
-			System.out.println("Inserisci nuovo Telefono");
-			String telefono= new Scanner(System.in).nextLine();
-			log.setTelefono(client.id, telefono);
-		}else if(feedback==5) {
-			System.out.println("Inserisci nuovo Domicilio");
-			String domicilio= new Scanner(System.in).nextLine();
-			log.setDomicilio(client.id, domicilio);
-		}else if(feedback==6) {
-			System.out.println("Inserisci nuovo username");
-			String username= new Scanner(System.in).nextLine();
-			log.setUsername(client.id, username);
+	public void update(int option, String newData) {
+		if(option==1) {
+			log.setNomeUtente(client.id, newData);
+		}else if(option==2) {
+			log.setCognome(client.id, newData);
+		}else if(option==3) {
+			log.setEmailUtente(client.id, newData);
+		}else if(option==4) {
+			log.setTelefono(client.id, newData);
+		}else if(option==5) {
+			log.setDomicilio(client.id, newData);
+		}else if(option==6) {
+			log.setUsername(client.id, newData);
 		}
 	}
 	
@@ -130,94 +68,33 @@ public class BuyerView implements View{
 	}
 	
 	//METODO DI RICERCA PRODOTTO
-	public void ricercaProdotto() {
-		System.out.println("inserisci nome prodotto");
-		String nameProdotto = new Scanner(System.in).nextLine();
-		
-		log.ricercaProdotto(nameProdotto);
+	public void ricercaProdotto(String nomeProdotto) {
+		log.ricercaProdotto(nomeProdotto);
 		
 	}
 	
 	//METODO DI RICERCA NEGOZIO
-	public void ricercaNegozio() {
-		System.out.println("inserisci nome negozio");
-		String nameNegozio = new Scanner(System.in).nextLine();
-		
-		log.ricercaNegozio(nameNegozio);
+	public void ricercaNegozio(String nomeNegozio) {
+		log.ricercaNegozio(nomeNegozio);
 	}
 	
 	
 	
 	//METODO DI AGGIUNTA PRODOTTO al CARRELLO
-	public void aggiungiProdotto() {
-		System.out.println("Conosci l'ID del prodotto da aggiungere al carrello?");
-		String answer = new Scanner(System.in).nextLine();
-		if(answer.equals("no")) {
-			System.out.println("Inserisci nome prodotto: ");
-			String nomeProd = new Scanner(System.in).nextLine();
-			System.out.println("Prodotto trovato: ");
-			log.ricercaProdotto(nomeProd);
-			System.out.println("Seleziona Y per proseguire");
-			String feedback = new Scanner(System.in).nextLine();
-			if(feedback.equals("Y")) {
-				int idProd=log.getIdProdotto(nomeProd);
-				System.out.println("ID PRODOTTO = "+idProd);
-				System.out.println("Inserisci quantità desiderata");
-				int q= new Scanner(System.in).nextInt();
-				log.addToChart(idProd, q, this.client);
-				System.out.println("Prodotto aggiunto.");
-			}else {
-				System.out.println("Non ho trovato altri prodott, procedi con una nuova ricerca.");
-			}
-		}else if (answer.equals("yes")){
-			int idProd;
-			System.out.println("Inserisci id prodotto");
-			idProd=new Scanner(System.in).nextInt();
-			System.out.println("Inserisci quantità desiderata");
-			int q= new Scanner(System.in).nextInt();
-			log.addToChart(idProd, q, this.client);
-			System.out.println("Prodotto aggiunto.");
-		}
-		
-		
+	public void aggiungiProdotto(int idProdotto, int quantity) {
+			log.addToChart(idProdotto, quantity, this.client);
 	}
+
 	
 	//TODO: IMPLEMENTARE E DEBUGGARE DA QUI IN POI
 	
 	//METODO di RIMOZIONE PRODOTTO DAL CARRELLO
-	public void rimuoviProdotto() {
-		System.out.println("Conosci l'ID del prodotto da rimuovere dal carrello?");
-		String answer = new Scanner(System.in).nextLine();
-		if(answer.equals("no")) {
-			System.out.println("Inserisci nome prodotto: ");
-			String nomeProd = new Scanner(System.in).nextLine();
-			System.out.println("Prodotto trovato: ");
-			log.ricercaProdotto(nomeProd);
-			System.out.println("Seleziona Y per proseguire");
-			String feedback = new Scanner(System.in).nextLine();
-			if(feedback.equals("Y")) {
-				int idProd=log.getIdProdotto(nomeProd);
-				System.out.println("Inserisci quantità da rimuovere");
-				int q= new Scanner(System.in).nextInt();
-				log.rimuoviProdotto(idProd, q, this.client);
-				System.out.println("Prodotto rimosso.");
-			}else {
-				System.out.println("Non ho trovato altri prodotti, procedi con una nuova ricerca.");
-			}
-		}else if (answer.equals("yes")){
-			int idProd;
-			System.out.println("Inserisci id prodotto");
-			idProd=new Scanner(System.in).nextInt();
-			System.out.println("Inserisci quantità desiderata");
-			int q= new Scanner(System.in).nextInt();
-			log.rimuoviProdotto(idProd, q, this.client);
-			System.out.println("Prodotto rimosso.");
-		}
+	public void rimuoviProdotto(int idProdotto, int quantity) {
+		log.rimuoviProdotto(idProdotto, quantity, this.client);
 	}
 	
 	//METODO di VISUALIZZAZIONE CARRELLO
 	public void showCart() {
-		System.out.println("CARRELLO: ");
 		this.client.myChart.print();
 	}
 	

@@ -2,13 +2,13 @@ package view;
 
 public interface View {
 	//METODO DI REGISTRAZIONE
-	public void register();
+	public void register(String name, String surname,String email, String address, String telefono, String username, String pw);
 		
 	//METODO DI LOGIN
-	public void logIn();
+	public int logIn(String username, String pw);
 
 	//METODO DI UPDATE
-	public void update();
+	public void update(int option, String newData);
 
 	//METODO DI SHOW
 	public void show();

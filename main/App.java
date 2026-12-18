@@ -152,13 +152,13 @@ public class App {
 						+ "3 per cercare un prodotto, 4 per cercare un negozio, 5 per aggiungere un prodotto al carrello");
 				feedback = new Scanner(System.in).nextInt();
 				if(feedback==1) {
-					view.logIn();
+					//view.logIn();
 				}else if(feedback==2) {
-					view.register();
+					//view.register();
 				}else if(feedback==3) {
-					view.ricercaProdotto();
+					//view.ricercaProdotto();
 				}else if(feedback==4) {
-					view.ricercaNegozio();
+					//view.ricercaNegozio();
 				}else if(feedback==5) {
 					//view.aggiungiProdotto();
 				}

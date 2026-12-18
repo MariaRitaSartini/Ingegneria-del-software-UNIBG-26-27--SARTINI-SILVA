@@ -223,7 +223,7 @@ public class NegozioLogic {
 	    }
 	    
 	  //SET CATEGORIA
-	    public void setCategoria(int id, Categoria categoria) {
+	    public void setCategoria(int id, Object categoria) {
 	    	String nuovaCat=null;
 	    	nuovaCat=categoria.toString();
 	    	String query = "UPDATE NEGOZI SET CATEGORIA = '" + nuovaCat +
