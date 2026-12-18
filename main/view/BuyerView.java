@@ -3,6 +3,7 @@ package view;
 import java.util.Scanner;
 
 import logic.Logic;
+import model.Cliente;
 
 public class BuyerView implements View{
 	

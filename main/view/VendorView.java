@@ -7,13 +7,17 @@ import model.Categoria;
 import model.Commerciante;
 
 public class VendorView implements View{
+	
+	//ISTANZA LOGICA
+	Logic log;
 
 	Commerciante vendor;
+	
 	
 	//COSTRUTTORE
 	public VendorView() {
 		log=Logic.getInstance();
-		commerciante=new Commerciante();
+		vendor=new Commerciante();
 	}
 	
 	//METODO DI REGISTRAZIONE AL SISTEMA
@@ -48,7 +52,7 @@ public class VendorView implements View{
 		System.out.println("inserisci password");
 		pw = new Scanner(System.in).nextLine();
 		
-		log.createCommerciante(name, surname, email, address, telefono, username, pw);
+		log.createCommerciante(name, surname, email, address, telefono, username, pw, vendor);
 		
 	}
 	
@@ -122,7 +126,7 @@ public class VendorView implements View{
 	//METODO DI ELIMINAZIONE UTENTE
 	@Override
 	public void delete() {
-		log.eliminaUtente(client.id);
+		log.eliminaUtente(vendor.id);
 	}
 	
 	//METODO CREAZIONE NEGOZIO
@@ -136,7 +140,7 @@ public class VendorView implements View{
 		nameNegozio = new Scanner(System.in).nextLine();
 			
 		System.out.println("inserisci 1-ESTETICA, 2-ABBIGLIAMENTO, 3-FARMACEUTICA");
-		String feedback = new Scanner(System.in).nextLine();
+		int feedback = new Scanner(System.in).nextInt();
 		if(feedback==1){
 			categoria=Categoria.ESTETICA;
 		}else if(feedback==2){
@@ -151,7 +155,7 @@ public class VendorView implements View{
 		System.out.println("inserisci telefono negozio");
 		telefonoNegozio = new Scanner(System.in).nextLine();
 			
-		log.creaNegozio(vendor, nameNegozio, categoria, emailNegozio, telefonoNegozio);
+		log.createNegozio(vendor, nameNegozio, categoria, emailNegozio, telefonoNegozio);
 	}
 
 	//METODO DI SHOW AREA NEGOZIO
@@ -163,7 +167,7 @@ public class VendorView implements View{
 	}
 
 	//METODO DI MODIFICA NEGOZIO
-	public void modifica negozio(){
+	public void modificaNegozio(){
 		System.out.println("Cosa vuoi modificare?: 1-nome, 2-categoria, 3-email, 4-telefono");
 		int feedback = new Scanner(System.in).nextInt();
 		if(feedback==1) {
@@ -192,7 +196,7 @@ public class VendorView implements View{
 	}
 
 	//METODO DI ELIMINAZIONE NEGOZIO
-	public void elimina negozio(){
+	public void eliminaNegozio(){
 		log.eliminaNegozio(vendor.myNegozio.id);
 	}
 
@@ -202,9 +206,15 @@ public class VendorView implements View{
 	}
 
 	//METODO DI MODIFICA PRODOTTO
-	public void update prodotto(){
+	public void updateProdotto(){
 		
 	}
+	
+	//METODO DI ELIMINAZIONE PRODOTTO
+	public void deleteProdotto() {}
+	
+	//METODO DI CREAZIONE CATALOGO
+	public void creaCatalogo() {}
 	
 	
 	
