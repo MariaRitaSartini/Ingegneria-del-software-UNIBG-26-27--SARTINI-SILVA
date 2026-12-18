@@ -1,5 +1,7 @@
 package view;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import logic.Logic;
@@ -34,13 +36,15 @@ public class BuyerView implements View{
 	
 	//METODO DI APERTURA AREA PERSONALE
 	@Override
-	public void show() {
-		log.getUsername(client.id);
-		log.getNomeUtente(client.id);
-		log.getCognome(client.id);
-		log.getEmailUtente(client.id);
-		log.getTelefonoUtente(client.id);
-		log.getDomicilio(client.id);
+	public List<String> show() {
+		List<String> results=new ArrayList<String>();
+		results.add(log.getUsername(client.id));
+		results.add(log.getNomeUtente(client.id));
+		results.add(log.getCognome(client.id));
+		results.add(log.getEmailUtente(client.id));
+		results.add(log.getTelefonoUtente(client.id));
+		results.add(log.getDomicilio(client.id));
+		return results;
 	}
 
 	//METODO MODIFICA AREA PERSONALE
@@ -68,14 +72,14 @@ public class BuyerView implements View{
 	}
 	
 	//METODO DI RICERCA PRODOTTO
-	public void ricercaProdotto(String nomeProdotto) {
-		log.ricercaProdotto(nomeProdotto);
+	public List<String> ricercaProdotto(String nomeProdotto) {
+		return log.ricercaProdotto(nomeProdotto);
 		
 	}
 	
 	//METODO DI RICERCA NEGOZIO
-	public void ricercaNegozio(String nomeNegozio) {
-		log.ricercaNegozio(nomeNegozio);
+	public List<String> ricercaNegozio(String nomeNegozio) {
+		return log.ricercaNegozio(nomeNegozio);
 	}
 	
 	

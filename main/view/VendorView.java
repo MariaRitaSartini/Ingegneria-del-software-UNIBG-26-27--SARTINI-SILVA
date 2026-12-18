@@ -1,5 +1,7 @@
 package view;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 import logic.Logic;
@@ -34,13 +36,15 @@ public class VendorView implements View{
 	
 	//METODO DI APERTURA AREA PERSONALE
 	@Override
-	public void show() {
-		log.getUsername(vendor.id);
-		log.getNomeUtente(vendor.id);
-		log.getCognome(vendor.id);
-		log.getEmailUtente(vendor.id);
-		log.getTelefonoUtente(vendor.id);
-		log.getDomicilio(vendor.id);
+	public List<String> show() {
+		List<String> results=new ArrayList<String>();
+		results.add(log.getUsername(vendor.id));
+		results.add(log.getNomeUtente(vendor.id));
+		results.add(log.getCognome(vendor.id));
+		results.add(log.getEmailUtente(vendor.id));
+		results.add(log.getTelefonoUtente(vendor.id));
+		results.add(log.getDomicilio(vendor.id));
+		return results;
 	}
 
 	//METODO MODIFICA AREA PERSONALE
@@ -73,11 +77,14 @@ public class VendorView implements View{
 	}
 
 	//METODO DI SHOW AREA NEGOZIO
-	public void showNegozio(){
-		log.getNomeNegozio(vendor.id);
-		log.getCategoria(vendor.id);
-		log.getEmailNegozio(vendor.id);
-		log.getTelefonoNegozio(vendor.id);		
+	public List<String> showNegozio(){
+		List<String> results=new ArrayList<String>();
+		results.add(log.getNomeNegozio(vendor.myNegozio.id));
+		results.add(log.getCategoria(vendor.myNegozio.id).toString());
+		results.add(log.getEmailNegozio(vendor.myNegozio.id));
+		results.add(log.getTelefonoNegozio(vendor.myNegozio.id));
+		
+		return results;
 	}
 
 	//METODO DI MODIFICA NEGOZIO
@@ -99,17 +106,30 @@ public class VendorView implements View{
 	}
 
 	//METODO DI CREAZIONE PRODOTTO
-	public void creaProdotto(){
+	public void creaProdotto(int idNegozio, String nome, String descrizione, double prezzo, int quantità){
+		log.creaProdotto(idNegozio, nome, descrizione, prezzo, quantità);
 		
 	}
 
 	//METODO DI MODIFICA PRODOTTO
-	public void updateProdotto(){
-		
+	public void updateProdotto(int option, int idProdotto, Object newData){
+		if(option==1) {
+			log.setNomeProdotto(idProdotto, newData.toString());
+		}else if(option==2) {
+			log.setDescrizione(idProdotto, newData.toString());
+		}else if(option==3) {
+			double newPrezzo=(double) newData;
+			log.setPrezzo(idProdotto, newPrezzo);
+		}else if(option==4) {
+			int newQ=(int) newData;
+			log.setQuantity(idProdotto, newQ);
+		}
 	}
 	
 	//METODO DI ELIMINAZIONE PRODOTTO
-	public void deleteProdotto() {}
+	public void deleteProdotto(int idProdotto) {
+		log.eliminaProdotto(idProdotto);
+	}
 	
 	//METODO DI CREAZIONE CATALOGO
 	public void creaCatalogo() {}

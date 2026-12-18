@@ -449,7 +449,8 @@ public class ProdottoLogic {
 	//-----------------------------------------------------------------------------------------
 	//----------------------------METODO DI RICERCA DI UN PRODOTTO-----------------------------
 	//-----------------------------------------------------------------------------------------
-	public void ricercaProdotto(String nome) {
+	public List<String> ricercaProdotto(String nome) {
+		List<String> result=new ArrayList<String>();
 		try {			
 			 Connection conn = DriverManager.getConnection(DB_URL);
 			 
@@ -463,7 +464,7 @@ public class ProdottoLogic {
 			 System.out.println("RISULTATO DI RICERCA:");
 			 while (res.next()) {
 				    for (int i = 1; i <= 2; i++) {
-				        System.out.print(res.getString(i)+ " ");
+				        result.add(res.getString(i));
 				    }
 				    System.out.println();
 				}
@@ -471,6 +472,7 @@ public class ProdottoLogic {
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
+		return result;
 	}
 	
 	//-----------------------------------------------------------------------------------------

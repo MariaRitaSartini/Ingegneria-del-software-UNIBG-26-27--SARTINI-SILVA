@@ -236,8 +236,8 @@ public class Logic {
 		
 		
 		//----------------------------METODO DI RICERCA DI UN NEGOZIO------------------------------
-		public void ricercaNegozio(String nome) {
-			nl.ricercaNegozio(nome);
+		public List<String> ricercaNegozio(String nome) {
+			return nl.ricercaNegozio(nome);
 		}
 			
 //-------------------------------------------------------------------------------------------------
@@ -325,8 +325,8 @@ public class Logic {
 		}
 		
 		//----------------------------METODO DI RICERCA DI UN PRODOTTO-----------------------------
-		public void ricercaProdotto(String nome) {
-			pl.ricercaProdotto(nome);
+		public List<String> ricercaProdotto(String nome) {
+			return pl.ricercaProdotto(nome);
 		}
 		
 	 

@@ -375,7 +375,8 @@ public class NegozioLogic {
 	//-----------------------------------------------------------------------------------------
 	//----------------------------METODO DI RICERCA DI UN NEGOZIO------------------------------
 	//-----------------------------------------------------------------------------------------
-	public void ricercaNegozio(String nome) {
+	public List<String> ricercaNegozio(String nome) {
+		List<String> result= new ArrayList<String>();
 		try {			
 			 Connection conn = DriverManager.getConnection(DB_URL);
 				 
@@ -388,7 +389,7 @@ public class NegozioLogic {
 			 System.out.println("RISULTATO DI RICERCA:");
 			 while (res.next()) {
 				    for (int i = 1; i <= 2; i++) {
-				        System.out.print(res.getString(i)+ " ");
+				        result.add(res.getString(i));
 				    }
 				    System.out.println();
 				}
@@ -396,6 +397,7 @@ public class NegozioLogic {
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
+		return result;
 	}
 		
 	
