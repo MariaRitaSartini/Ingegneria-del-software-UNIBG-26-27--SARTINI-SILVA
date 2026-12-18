@@ -5,10 +5,13 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 import java.util.Map;
 
 import model.Carrello;
+import model.Cliente;
 
 public class OrdineLogic {
 	//INDIRIZZO DB
@@ -24,8 +27,11 @@ public class OrdineLogic {
 	
 	//ID CREAZIONE PRODOTTI
 	int id=0;
+	Date data;
 	
+	//COSTRUTTORE
 	private OrdineLogic() {
+		data=new Date();
 		String query = "SELECT MAX(ID_ORDINE) FROM ORDINE";
 
 		try (Connection conn = DriverManager.getConnection(DB_URL);
@@ -52,10 +58,193 @@ public class OrdineLogic {
 		return instance;
 	}
 	
+	//GETTER
+	
+	//GET ID ORDINE
+	public int getId(int idNegozio) {
+		int idOrdine=-1;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+					
+			//query
+			String query= "SELECT ID_ORDINE FROM ORDINE WHERE ID_NEGOZIO ="+idNegozio;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+			
+			if (res.next()) {
+			    idOrdine=res.getInt("ID_NEGOZIO");
+			}
+				 
+			//chiusura connessione 
+			conn.close();
+				
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return idOrdine;
+	}
+	
+	//GET DATA
+	public Date getData(int id) {
+		Date data=null;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+					
+			//query
+			String query= "SELECT * FROM ORDINE WHERE ID_ORDINE ="+id;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+				
+			if (res.next()) {
+			    data=(Date) res.getObject("DATA");
+			}
+			 
+			//chiusura connessione 
+			conn.close();
+				
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return data;
+	}
+	
+	//GET STATO
+	public int getStato(int id) {
+		int stato=-1;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+					
+			//query
+			String query= "SELECT * FROM ORDINE WHERE ID_ORDINE ="+id;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+				
+			if (res.next()) {
+			    stato=res.getInt("STATO");
+			}
+				 
+			//chiusura connessione 
+			conn.close();
+				
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return stato;
+	}
+	
+	//GET INDIRIZZO
+	public String getAddress(int id) {
+		String indirizzo=null;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+						
+			//query
+			String query= "SELECT * FROM ORDINE WHERE ID_ORDINE ="+id;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+					
+			if (res.next()) {
+			    indirizzo=res.getString("INDIRIZZO");
+			}
+				 
+			//chiusura connessione 
+			conn.close();
+					
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return indirizzo;
+	}
+	
+	//GET ID CLIENTE
+	public int getCliente(int id) {
+		int idCliente=-1;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+					
+			//query
+			String query= "SELECT * FROM ORDINE WHERE ID_ORDINE ="+id;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+					
+			if (res.next()) {
+			    idCliente= res.getInt("ID_CLIENTE");
+			}
+				 
+			//chiusura connessione 
+			conn.close();
+					
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return idCliente;
+	}
+	
+	//GET ID CLIENTE
+	public int getNegozio(int id) {
+		int idNegozio=-1;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+						
+			//query
+			String query= "SELECT * FROM ORDINE WHERE ID_ORDINE ="+id;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+						
+			if (res.next()) {
+			    idNegozio= res.getInt("ID_NEGOZIO");
+			}
+					 
+			//chiusura connessione 
+			conn.close();
+						
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return idNegozio;
+	}
+	
+	//SETTER - IMPLEMENTATI SOLO QUELLI CHE HANNO SENSO
+	//SET STATO
+    public void setStato(int id, int nuovoStato) {
+    	String query = "UPDATE ORDINE SET STATO = " + nuovoStato +
+                " WHERE ID = " + id;
+
+		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+    }
+    
+    //SET INDIRIZZO
+    public void setIndirizzo(int id, String nuovoAddress) {
+    	String query = "UPDATE ORDINE SET INDIRIZZO = " + nuovoAddress +
+                " WHERE ID = " + id;
+
+		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+    }
+	
 	//---------------------------------------------------------------------------------------------
 	//-----------------------METODO DI CREAZIONE DELL'ORDINE---------------------------------------
 	//---------------------------------------------------------------------------------------------
-	public void creaOrdine(int idCliente, int idNegozio, Date data, String indirizzo, Carrello c) {
+	public void creaOrdine(Cliente c, int idNegozio, String indirizzo) {
 		//AGGIUNTA NEL DATABASE
 			try {
 					Connection conn = DriverManager.getConnection(DB_URL); 
@@ -67,7 +256,7 @@ public class OrdineLogic {
 				            data + "', '" +
 				            0 + "', '" +                 //0 -> stato di elaborazione 
 				            indirizzo + "', '" +
-				            idCliente + "', '" +
+				            c.id + "', '" +
 				            idNegozio + "')";
 					
 					Statement st = conn.createStatement();
@@ -80,7 +269,7 @@ public class OrdineLogic {
 					  System.out.println(e.getMessage());
 					}
 			//CREAZIONE DEI DETTAGLI
-			for (Map.Entry<Integer, Integer> elemento : c.prodotti.entrySet()) {
+			for (Map.Entry<Integer, Integer> elemento : c.myChart.prodotti.entrySet()) {
 			    int chiave = elemento.getKey();  //ID DEL PRODOTTO
 			    int valore = elemento.getValue();  //QUANTITA' ACQUISTATA DEL PRODOTTO
 			    double prezzo= pl.getPrezzo(chiave);
@@ -90,6 +279,28 @@ public class OrdineLogic {
 			id++;
 	}
 	
+	//---------------------------------------------------------------------------------------------
+	//-------------------------METODO DI ACQUISTO DI UN CARRELLO-----------------------------------
+	//---------------------------------------------------------------------------------------------
+	public void buyChart(Cliente c) {
+		//LISTA NEGOZI FORNITORI
+		List<Integer> idNegozi=new ArrayList<Integer>();
+		//ITERAZIONE DEGLI ELEMENTI
+		for (Map.Entry<Integer, Integer> elemento : c.myChart.prodotti.entrySet()) {
+		    int chiave = elemento.getKey();      //ID DEL PRODOTTO
+		    int valore = elemento.getValue();    //QUANTITA' ACQUISTATA DEL PRODOTTO
+		    double prezzo= pl.getPrezzo(chiave); //PREZZO
+		    int i=pl.getIdNeg(chiave);           //ID DEL NEGOZIO
+		    if(idNegozi.contains(i)) {
+		    	int idOrdine=getId(i);
+		    	dl.creaDettaglio(idOrdine, chiave, valore, prezzo);
+		    }else {
+		    	idNegozi.add(i);
+		    	creaOrdine(c, i, c.indirizzo);
+		    }
+		}
+	}
+
 	
 	//---------------------------------------------------------------------------------------------
 	//-----------------------AGGIORNAMENTO DELLO STATO DI UN ORDINE--------------------------------

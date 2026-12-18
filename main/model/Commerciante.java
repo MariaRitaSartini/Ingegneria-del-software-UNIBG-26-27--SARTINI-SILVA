@@ -6,10 +6,30 @@ public class Commerciante extends Utente{
 
 	public Commerciante(String nome, String cognome, String email, String indirizzo, String telefono, int id) {
 		super(nome, cognome, email, indirizzo, telefono, id);
+		myNegozio=new Negozio(this);
 	}
 	
-	public void setNegozio(String nomeNegozio, Categoria categoria, String emailNegozio, String telefonoNegozio) {
-		this.myNegozio= new Negozio(nomeNegozio, categoria, emailNegozio, telefonoNegozio, this);
+	public Commerciante() {
+		myNegozio=new Negozio(this);
 	}
-
+	
+	public void setCommerciante(String nome, String cognome, String email, String indirizzo, String telefono, int id) {
+		this.nome=nome;
+		this.cognome=cognome;
+		this.email=email;
+		this.indirizzo=indirizzo;
+		this.telefono=telefono;
+		this.id=id;
+	}
+	
+	public void setUsername(String username){
+		username=username;
+	}
+	
+	public void setPw(String pw) {
+	    pw=pw;
+	}
+	
+	
+	
 }

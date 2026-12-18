@@ -45,8 +45,87 @@ public class DettaglioLogic {
 		return instance;
 	}
 	
+	//GETTER
+	//GET ID PRODOTTO
+	public int getIdProdotto(int idOrdine) {
+		int idProdotto=-1;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+					
+			//query
+			String query= "SELECT * FROM DETTAGLIO_ORDINE WHERE ID_ORDINE ="+idOrdine;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+				
+			if (res.next()) {
+			    idProdotto=res.getInt("ID_PRODOTTO");
+			}
+				 
+			//chiusura connessione 
+			conn.close();
+				
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return idProdotto;
+	}
+	
+	//GET QUANTITA'
+	public int getQuantity(int idOrdine, int idProdotto) {
+		int q=-1;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+					
+			//query
+			String query= "SELECT QUANTITA FROM DETTAGLIO WHERE ID_ORDINE = " + idOrdine +
+		               " AND ID_PRODOTTO = " + idProdotto;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+				
+			if (res.next()) {
+			    q=res.getInt("QUANTITA");
+			}
+				 
+			//chiusura connessione 
+			conn.close();
+				
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return q;
+	}
+	
+	//GET PREZZO
+	public double getPrezzo(int idOrdine, int idProdotto) {
+		double prezzo=-1;
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+						
+			//query
+			String query= "SELECT PREZZO_ACQUISTO FROM DETTAGLIO WHERE ID_ORDINE = " + idOrdine +
+		               " AND ID_PRODOTTO = " + idProdotto;
+			ResultSet res;
+			Statement s=conn.createStatement();
+			res=s.executeQuery(query);
+					
+			if (res.next()) {
+			    prezzo=res.getInt("PREZZO_ACQUISTO");
+			}
+					 
+			//chiusura connessione 
+			conn.close();
+					
+		} catch (SQLException e) {
+			System.out.println(e.getMessage());
+		}
+		return prezzo;
+	}
+	
+	
 	//-----------------------------------------------------------------------------------------
-	//------------------------METODO DI CREAZIONE DEL PRODOTTO---------------------------------
+	//------------------------METODO DI CREAZIONE DEL DETTAGLIO--------------------------------
 	//-----------------------------------------------------------------------------------------
 	public void creaDettaglio(int idOrdine, int idProdotto, int quantity, double prezzo) {
 		//AGGIUNTA NEL DATABASE

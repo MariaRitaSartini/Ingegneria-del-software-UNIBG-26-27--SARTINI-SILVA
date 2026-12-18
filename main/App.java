@@ -1,5 +1,7 @@
 import java.util.Scanner;
 
+import view.*;
+
 import logic.NegozioLogic;
 import logic.UtenteLogic;
 import model.Carrello;
@@ -9,7 +11,7 @@ public class App {
 	
 	@SuppressWarnings("resource")
 	public static void main(String[] args) {
-		UtenteLogic u = UtenteLogic.getInstance();
+		/*UtenteLogic u = UtenteLogic.getInstance();
 		NegozioLogic nl= NegozioLogic.getInstance();
 		Carrello c=new Carrello();
 		int i=0, j=0, k=0, m=0;
@@ -136,9 +138,39 @@ public class App {
 			}	
 			
 			u.print();
+		}*/
+		
+		while(true) {
+			int result=0;
+			System.out.println("inserisci 1 per interfaccia utente, 2 per interfaccia commerciante");
+			result = new Scanner(System.in).nextInt();
+			if(result==1) {
+				BuyerView view=new BuyerView();
+				
+				int feedback;
+				System.out.println("Inserisci 1 per effettuare login, 2 per registrarti al servizio, "
+						+ "3 per cercare un prodotto, 4 per cercare un negozio, 5 per aggiungere un prodotto al carrello");
+				feedback = new Scanner(System.in).nextInt();
+				if(feedback==1) {
+					view.logIn();
+				}else if(feedback==2) {
+					view.register();
+				}else if(feedback==3) {
+					view.ricercaProdotto();
+				}else if(feedback==4) {
+					view.ricercaNegozio();
+				}else if(feedback==5) {
+					view.aggiungiProdotto();
+				}
+			}else if(result==2){
+				VendorView view= new VendorView();
+			}else {
+				System.out.println("Input incorretto");
+			}
 		}
 		
 	}
+		
 }
 
 //TODO:

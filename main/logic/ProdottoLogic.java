@@ -57,6 +57,25 @@ public class ProdottoLogic {
 	
 	//GETTER
 	
+	//GET ID
+	public int getId(String nome){
+		String query = "SELECT ID FROM PRODOTTO WHERE NOME = '" + nome + "'";
+		int result=0;
+
+		try (Connection conn = DriverManager.getConnection(DB_URL);
+				Statement st = conn.createStatement();
+				ResultSet rs = st.executeQuery(query)) {
+
+			if (rs.next()) {
+				result=rs.getInt("ID");
+			}
+
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+		return result;
+	}
+	
 	//GET NOME
 	public String getNome(int id) {
 		String query = "SELECT NOME FROM PRODOTTO WHERE ID =" +id;
@@ -156,8 +175,84 @@ public class ProdottoLogic {
 	}
 		
 	
+	//SETTER
+	//SET NOME
+    public void setNome(int id, String nuovoNome) {
+    	String query = "UPDATE PRODOTTO SET NOME = '" + nuovoNome +
+                "' WHERE ID = " + id;
+
+		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+    }
+    
+    //SET DESCRIZIONE
+    public void setDescrizione(int id, String nuovaDescrizione) {
+    	String query = "UPDATE PRODOTTO SET DESCRIZIONE = '" + nuovaDescrizione +
+                "' WHERE ID = " + id;
+
+		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+    }
+    
+    //SET PREZZO
+    public void setPrezzo(int id, double nuovoPrezzo) {
+    	String query = "UPDATE PRODOTTO SET PREZZO = " + nuovoPrezzo +
+                " WHERE ID = " + id;
+
+		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+    }
+    
+    //SET DISPONIBILITA'
+    public void setAvailability(int id, boolean nuovaAvailability) {
+    	String query = "UPDATE PRODOTTO SET DISPONIBILITA = " + nuovaAvailability +
+                " WHERE ID = " + id;
+
+		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+    }
+    
+    
+    //SET QUANTITA' 
+    public void setQuantity(int id, int nuovaQuantity) {
+    	String query = "UPDATE PRODOTTO SET QUANTITA = " + nuovaQuantity +
+                " WHERE ID = " + id;
+
+		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+			
+		} catch (SQLException e) {
+			e.printStackTrace();
+		}
+    }
 	
-	
+    
 	//-----------------------------------------------------------------------------------------
 	//------------------------METODO DI CREAZIONE DEL PRODOTTO---------------------------------
 	//-----------------------------------------------------------------------------------------
@@ -285,22 +380,36 @@ public class ProdottoLogic {
 	//-----------------------------------------------------------------------------------------
 	public boolean isAvailable(int id){
 		//CERCO IL PRODOTTO NEL DATABASE
-		boolean disponibile=false;
-		String query = "SELECT CASE WHEN QUANTITA > 0 THEN 1 ELSE 0 END AS DISPONIBILE " +
-	               "FROM PRODOTTO WHERE ID = " + id;
+		 boolean disponibile = false;
 
-		try (Connection conn = DriverManager.getConnection(DB_URL);
-				Statement st = conn.createStatement();
-				ResultSet rs = st.executeQuery(query)) {
+		    try {
+		        String query = "SELECT * FROM PRODOTTO WHERE ID = " + id;
 
-			if (rs.next()) {
-				disponibile = rs.getBoolean("DISPONIBILE");
-			}
+		        Connection conn = DriverManager.getConnection(DB_URL);
+		        Statement st = conn.createStatement();
 
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		return disponibile;
+		        ResultSet rs = st.executeQuery(query);
+
+		        if (rs.next()) {
+
+		            int q = rs.getInt("QUANTITA");
+
+		            if (q > 0) {
+		                disponibile = true;
+		            }
+
+
+		        } 
+		        rs.close();
+		        st.close();
+		        conn.close();
+
+		    } catch (SQLException e) {
+		        System.out.println(e.getMessage());
+		    }
+
+		    return disponibile;
+
 	}
 	
 	//-----------------------------------------------------------------------------------------
@@ -309,20 +418,31 @@ public class ProdottoLogic {
 	public boolean isAvailableFor(int id, int quantity) {
 		//CERCO IL PRODOTTO NEL DATABASE
 			boolean disponibile=false;
-			String query = "SELECT CASE WHEN QUANTITA >=" +quantity+ " THEN 1 ELSE 0 END AS DISPONIBILE " +
-			               "FROM PRODOTTO WHERE ID = " + id;
+			try {
+				String query="SELECT QUANTITA FROM PRODOTTO WHERE ID = "+id;
 
-			try (Connection conn = DriverManager.getConnection(DB_URL);
-					Statement st = conn.createStatement();
-					ResultSet rs = st.executeQuery(query)) {
 
+				Connection conn = DriverManager.getConnection(DB_URL); 
+				
+			
+				Statement st = conn.createStatement();
+				ResultSet rs = st.executeQuery(query);
+				
+				
 				if (rs.next()) {
-					disponibile = rs.getBoolean("DISPONIBILE");
+					if(rs.getInt("QUANTITA")>=quantity) {
+						disponibile=true;
+					}
+					
 				}
-
-			} catch (SQLException e) {
-				e.printStackTrace();
+			 
+				//chiusura connessione 
+				conn.close();
+				
+			}catch (SQLException e) {
+			  System.out.println(e.getMessage());
 			}
+			
 			return disponibile;
 	}
 	
@@ -333,12 +453,13 @@ public class ProdottoLogic {
 		try {			
 			 Connection conn = DriverManager.getConnection(DB_URL);
 			 
+				 
 			 //query
-			 String query="SELECT * FROM PRODOTTO WHERE NOME ="+nome;
+			 String query="SELECT * FROM PRODOTTO WHERE NOME = '" + nome + "'";
 			 ResultSet res;
 			 Statement s=conn.createStatement();
 			 res=s.executeQuery(query);
-			 
+				 
 			 System.out.println("RISULTATO DI RICERCA:");
 			 while (res.next()) {
 				    for (int i = 1; i <= 2; i++) {
@@ -346,7 +467,7 @@ public class ProdottoLogic {
 				    }
 				    System.out.println();
 				}
-			 
+				 
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
