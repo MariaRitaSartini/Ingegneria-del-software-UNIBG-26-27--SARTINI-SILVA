@@ -31,5 +31,9 @@ public class Negozio {
 		this.email=email;
 		this.telefono=telefono;
 	}
+	
+	public void setId(int id) {
+		this.id=id;
+	}
 
 }

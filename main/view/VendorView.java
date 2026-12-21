@@ -74,13 +74,15 @@ public class VendorView implements View{
 	//METODO CREAZIONE NEGOZIO
 	public void createNegozio(String nameNegozio, Categoria categoria, String emailNegozio, String telefonoNegozio){		
 		log.createNegozio(vendor, nameNegozio, categoria, emailNegozio, telefonoNegozio);
+		
 	}
 
 	//METODO DI SHOW AREA NEGOZIO
 	public List<String> showNegozio(){
+		System.out.println("SONO IN SHOW NEGOZIO VENDOR VIEW");
 		List<String> results=new ArrayList<String>();
 		results.add(log.getNomeNegozio(vendor.myNegozio.id));
-		results.add(log.getCategoria(vendor.myNegozio.id).toString());
+		results.add(log.getCategoria(vendor.myNegozio.id));
 		results.add(log.getEmailNegozio(vendor.myNegozio.id));
 		results.add(log.getTelefonoNegozio(vendor.myNegozio.id));
 		

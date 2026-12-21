@@ -78,4 +78,31 @@ public class ConsoleInput {
 			System.out.println("Rispondi con 's' o 'n'.");
 		}
 	}
+
+	/** Legge un numero decimale strettamente positivo (accetta anche la virgola, es. 12,50). */
+	public double readPositiveDouble(String prompt) {
+		while (true) {
+			String s = readLine(prompt).replace(',', '.');
+			try {
+				double d = Double.parseDouble(s);
+				if (d > 0 && !Double.isInfinite(d)) {
+					return d;
+				}
+				System.out.println("Il valore deve essere maggiore di zero.");
+			} catch (NumberFormatException e) {
+				System.out.println("Inserisci un numero valido (es. 12.50).");
+			}
+		}
+	}
+
+	/** Legge un intero >= 0. */
+	public int readNonNegativeInt(String prompt) {
+		while (true) {
+			int n = readInt(prompt);
+			if (n >= 0) {
+				return n;
+			}
+			System.out.println("Il valore non puo' essere negativo.");
+		}
+	}
 }

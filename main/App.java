@@ -147,21 +147,31 @@ public class App {
 			if(result==1) {
 				BuyerView view=new BuyerView();
 				
-				int feedback;
-				System.out.println("Inserisci 1 per effettuare login, 2 per registrarti al servizio, "
-						+ "3 per cercare un prodotto, 4 per cercare un negozio, 5 per aggiungere un prodotto al carrello");
-				feedback = new Scanner(System.in).nextInt();
-				if(feedback==1) {
-					//view.logIn();
-				}else if(feedback==2) {
-					//view.register();
-				}else if(feedback==3) {
-					//view.ricercaProdotto();
-				}else if(feedback==4) {
-					//view.ricercaNegozio();
-				}else if(feedback==5) {
-					//view.aggiungiProdotto();
-				}
+				/*while(true) {
+					int feedback;
+					System.out.println("Inserisci 1 per effettuare login, 2 per registrarti al servizio, "
+							+ "3 per cercare un prodotto, 4 per cercare un negozio, 5 per aggiungere un prodotto al carrello, 6 per eliminare un profilo");
+					feedback = new Scanner(System.in).nextInt();
+					if(feedback==1) {
+						System.out.println("inserisci nome utente");
+						String username = new Scanner(System.in).nextLine();
+						System.out.println("inserisci password");
+						String pw = new Scanner(System.in).nextLine();
+						int id= view.logIn(username, pw);
+						view.client.id=id;
+						System.out.println("ID OTTENUTO= "+id);
+					}else if(feedback==2) {
+						//view.register();
+					}else if(feedback==3) {
+						//view.ricercaProdotto();
+					}else if(feedback==4) {
+						//view.ricercaNegozio();
+					}else if(feedback==5) {
+						//view.aggiungiProdotto();
+					}else if(feedback==6) {
+						view.delete();
+					}
+				}*/
 			}else if(result==2){
 				VendorView view= new VendorView();
 			}else {
@@ -170,6 +180,7 @@ public class App {
 		}
 		
 	}
+	
 		
 }
 

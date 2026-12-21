@@ -122,8 +122,8 @@ public class Logic {
 	
 	
 	//------------------------METODO DI CREAZIONE DEL CLIENTE----------------------------------
-	public void createCliente(String name, String surname, String email, String address, String telefono, String username, String pw) {
-		ul.createCliente(name, surname, email, address, telefono, username, pw);
+	public void createCliente(Cliente c, String name, String surname, String email, String address, String telefono, String username, String pw) {
+		ul.createCliente(c, name, surname, email, address, telefono, username, pw);
 	}
 	
 	
@@ -166,21 +166,25 @@ public class Logic {
 		
 		//GET NOME
 		public String getNomeNegozio(int id) {
+			System.out.println("SONO IN LOGIC PER OTTENERE IL NOME");
 			return nl.getNome(id);
 		}
 		
 		//GET CATEGORIA
-		public Categoria getCategoria(int id) {
+		public String getCategoria(int id) {
+			System.out.println("SONO IN LOGIC PER OTTENERE LA CATEGORIA");
 			return nl.getCategoria(id);
 		}
 		
 		//GET EMAIL
 		public String getEmailNegozio(int id) {
+			System.out.println("SONO IN LOGIC PER OTTENERE L'EMAIL");
 			return nl.getEmail(id);
 		}
 		
 		//GET TELEFONO
 		public String getTelefonoNegozio(int id) {
+			System.out.println("SONO IN LOGIC PER OTTENERE IL TELEFONO");
 			return nl.getTelefono(id);
 		}
 		
@@ -225,7 +229,8 @@ public class Logic {
 		
 		//------------------------METODO DI CREAZIONE DEL NEGOZIO----------------------------------
 		public void createNegozio(Commerciante c, String nome, Categoria cat, String email, String telefono) {
-			nl.createNegozio(c, nome, cat, email, telefono);
+			 int idNegozio=nl.createNegozio(c, nome, cat, email, telefono);
+			 nl.setIdNegozio(c, idNegozio);
 		}
 		
 		
@@ -381,8 +386,8 @@ public class Logic {
 	    
 		
 		//-----------------------METODO DI CREAZIONE DELL'ORDINE---------------------------------------
-		public void creaOrdine(Cliente c, int idNegozio, String indirizzo) {
-			ol.creaOrdine(c, idNegozio, indirizzo);
+		public void creaOrdine(Cliente c, int idNegozio) {
+			ol.creaOrdine(c, idNegozio, c.indirizzo);
 		}
 		
 		//-------------------------METODO DI ACQUISTO DI UN CARRELLO-----------------------------------

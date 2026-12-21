@@ -2,6 +2,7 @@ package logic;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -48,7 +49,7 @@ public class NegozioLogic {
 	        }else {
 	        	this.id=0;
 	        }
-
+	        conn.close();
 	    } catch (SQLException e) {
 	        e.printStackTrace();
 	    }
@@ -81,7 +82,7 @@ public class NegozioLogic {
 			 if(res.next()) {
 				 id=res.getInt("ID_NEGOZIO");
 			 }
-				 
+			 conn.close();
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
@@ -103,7 +104,8 @@ public class NegozioLogic {
 			 if(res.next()) {
 				 nome=res.getString("NOME");
 			 }
-				 
+			 conn.close();
+			 
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
@@ -111,7 +113,7 @@ public class NegozioLogic {
 	}
 	
 	//GET CATEGORIA
-	public Categoria getCategoria(int id) {
+	public String getCategoria(int id) {
 		String categoria=null;
 		try {			
 			 Connection conn = DriverManager.getConnection(DB_URL);
@@ -123,19 +125,13 @@ public class NegozioLogic {
 			 res=s.executeQuery(query);
 			 
 			 if(res.next()) {
-				 categoria=res.getString("NOME");
+				 categoria=res.getString("CATEGORIA");
 			 }
-				 
+			 conn.close();
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
-		if(categoria.equals(Categoria.ESTETICA.toString())) {
-			return Categoria.ESTETICA;
-		}else if(categoria.equals(Categoria.ABBIGLIAMENTO.toString())) {
-			return Categoria.ABBIGLIAMENTO;
-		}else {
-			return Categoria.FARMACEUTICA;
-		}
+		return categoria;
 	}
 	
 	//GET EMAIL
@@ -153,7 +149,7 @@ public class NegozioLogic {
 			 if(res.next()) {
 				 email=res.getString("EMAIL");
 			 }
-				 
+			 conn.close();
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
@@ -175,7 +171,9 @@ public class NegozioLogic {
 			 if(res.next()) {
 				 telefono=res.getString("TELEFONO");
 			 }
-				 
+
+			 conn.close();
+			 
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
@@ -197,7 +195,7 @@ public class NegozioLogic {
 			 if(res.next()) {
 				 idProprietario=res.getString("ID_PROPRIETARIO");
 			 }
-				 
+			conn.close(); 
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
@@ -210,12 +208,13 @@ public class NegozioLogic {
 	 //SET NOME
 	    public void setNome(int id, String nuovoNome) {
 	    	String query = "UPDATE NEGOZI SET NOME = '" + nuovoNome +
-	                "' WHERE ID = " + id;
+	                "' WHERE ID_NEGOZIO = " + id;
 
 			try (Connection conn = DriverManager.getConnection(DB_URL);) {
 
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
+				conn.close();
 				
 			} catch (SQLException e) {
 				e.printStackTrace();
@@ -233,7 +232,7 @@ public class NegozioLogic {
 
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
-				
+				conn.close();
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -248,7 +247,7 @@ public class NegozioLogic {
 
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
-				
+				conn.close();
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -263,7 +262,7 @@ public class NegozioLogic {
 
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
-				
+				conn.close();
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -278,7 +277,7 @@ public class NegozioLogic {
 
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
-				
+				conn.close();
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -291,7 +290,8 @@ public class NegozioLogic {
 	//-----------------------------------------------------------------------------------------
 	//------------------------METODO DI CREAZIONE DEL NEGOZIO----------------------------------
 	//-----------------------------------------------------------------------------------------
-	public void createNegozio(Commerciante c, String nome, Categoria cat, String email, String telefono) {
+	public int createNegozio(Commerciante c, String nome, Categoria cat, String email, String telefono) {
+		this.id++;
 		try {
 			Connection conn = DriverManager.getConnection(DB_URL); 
 			
@@ -308,7 +308,6 @@ public class NegozioLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
-			System.out.println("L'ID del tuo negozio è: "+ this.id);
 			
 			//chiusura connessione 
 			conn.close();
@@ -317,7 +316,15 @@ public class NegozioLogic {
 			} catch (SQLException e) {
 			  System.out.println(e.getMessage());
 			}
-		this.id++;
+		
+		return id;
+	}
+	
+	//-----------------------------------------------------------------------------------------
+	//--------------------SETTER DELL'ID NEGOZIO POST CREAZIONE--------------------------------
+	//-----------------------------------------------------------------------------------------
+	public void setIdNegozio(Commerciante c, int id) {
+		c.myNegozio.setId(id);
 	}
 	
 	
@@ -325,23 +332,21 @@ public class NegozioLogic {
 	//------------------------METODO DI ELIMINAZIONE DEL NEGOZIO-------------------------------
 	//-----------------------------------------------------------------------------------------
 	public void eliminaNegozio(int id) {
-		pl.eliminaProdNegozio(id);
-		try {
-			
-			String query = "DELETE FROM NEGOZI WHERE ID_NEGOZIO = " + id;
+	    // prima elimino i prodotti (usa una sua connessione, già chiusa al ritorno)
+	    pl.eliminaProdNegozio(id);
 
-			Connection conn = DriverManager.getConnection(DB_URL); 
-		
-			Statement st = conn.createStatement();
-			st.executeUpdate(query);
-		 
-			//chiusura connessione 
-			conn.close();
-			this.id--;
-			
-		}catch (SQLException e) {
-		  System.out.println(e.getMessage());
-		}
+	    String query = "DELETE FROM NEGOZI WHERE ID_NEGOZIO = ?";
+
+	    try (Connection conn = DriverManager.getConnection(DB_URL);
+	         PreparedStatement ps = conn.prepareStatement(query)) {
+
+	        ps.setInt(1, id);
+	        ps.executeUpdate();
+	        this.id--;
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
 	}
 	
 	
@@ -349,27 +354,30 @@ public class NegozioLogic {
 	//---------------METODO DI ELIMINAZIONE DEL NEGOZIO DI UN PROPRIETARIO ELIMINATO-----------	
 	//-----------------------------------------------------------------------------------------
 	public void eliminaProprietario(int id) {
-		//METODO AUTONOMO-> non riportato in interfaccia
-		String query = "SELECT ID_NEGOZIO FROM NEGOZI WHERE ID_PROPRIETARIO =" +id;
-		int result=0;
-		List<Integer> negozi=new ArrayList<Integer>();
+	    String query = "SELECT ID_NEGOZIO FROM NEGOZI WHERE ID_PROPRIETARIO = ?";
+	    List<Integer> negozi = new ArrayList<>();
 
-		try (Connection conn = DriverManager.getConnection(DB_URL);
-				Statement st = conn.createStatement();
-				ResultSet rs = st.executeQuery(query)) {
+	    try (Connection conn = DriverManager.getConnection(DB_URL);
+	         PreparedStatement ps = conn.prepareStatement(query)) {
 
-			while (rs.next()) {
-		        result = rs.getInt("ID_NEGOZIO");
-		        negozi.add(result);
-		    }
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
-		for (int idNegozio : negozi) {
+	        ps.setInt(1, id);
+	        try (ResultSet rs = ps.executeQuery()) {
+	            while (rs.next()) {
+	                negozi.add(rs.getInt("ID_NEGOZIO"));
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    // qui la connessione è già chiusa: posso chiamare eliminaNegozio senza problemi
+	    for (int idNegozio : negozi) {
 	        this.eliminaNegozio(idNegozio);
 	        this.id--;
 	    }
 	}
+
 	
 	
 	//-----------------------------------------------------------------------------------------
@@ -393,7 +401,7 @@ public class NegozioLogic {
 				    }
 				    System.out.println();
 				}
-				 
+			 conn.close();
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}

@@ -4,6 +4,7 @@ import java.io.File;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -50,7 +51,7 @@ public class UtenteLogic {
 	        }else {
 	        	this.id=0;
 	        }
-
+	        conn.close();
 	    } catch (SQLException e) {
 	        e.printStackTrace();
 	    }
@@ -85,6 +86,7 @@ public class UtenteLogic {
 				result=rs.getString("NOME");
 				System.out.println("IL NOME DELL'UTENTE è: "+ result);
 			}
+			conn.close();
 
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -105,7 +107,7 @@ public class UtenteLogic {
 				result=rs.getString("COGNOME");
 				System.out.println("IL COGNOME DELL'UTENTE è: "+ result);
 			}
-
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -125,7 +127,8 @@ public class UtenteLogic {
 				result=rs.getString("EMAIL");
 				System.out.println("L'EMAIL DELL'UTENTE è: "+ result);
 			}
-
+			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -145,7 +148,7 @@ public class UtenteLogic {
 				result=rs.getString("TELEFONO");
 				System.out.println("IL TELEFONO DELL'UTENTE è: "+ result);
 			}
-
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -165,7 +168,8 @@ public class UtenteLogic {
 				result=rs.getString("DOMICILIO");
 				System.out.println("IL DOMICILIO DELL'UTENTE è: "+ result);
 			}
-
+			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -185,7 +189,8 @@ public class UtenteLogic {
 				result=rs.getString("USERNAME");
 				System.out.println("IL USERNAME DELL'UTENTE è: "+ result);
 			}
-
+			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -204,7 +209,8 @@ public class UtenteLogic {
 			if (rs.next()) {
 				result=rs.getString("PASSWORD");
 			}
-
+			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -223,6 +229,7 @@ public class UtenteLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -238,6 +245,7 @@ public class UtenteLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -253,6 +261,7 @@ public class UtenteLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -268,6 +277,7 @@ public class UtenteLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -283,6 +293,7 @@ public class UtenteLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -305,6 +316,7 @@ public class UtenteLogic {
     			Statement st = conn.createStatement();
     			st.executeUpdate(query);
     			
+    			conn.close();
     		} catch (SQLException e) {
     			e.printStackTrace();
     		}
@@ -322,6 +334,7 @@ public class UtenteLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -356,8 +369,8 @@ public class UtenteLogic {
 	//-----------------------------------------------------------------------------------------
 	//------------------------METODO DI CREAZIONE DEL CLIENTE----------------------------------
 	//-----------------------------------------------------------------------------------------
-	public void createCliente(String name, String surname, String email, String address, String telefono, String username, String pw) {
-				
+	public void createCliente(Cliente c, String name, String surname, String email, String address, String telefono, String username, String pw) {
+		
 		//AGGIUNTA NEL DATABASE
 		try {
 				boolean esiste=checkUsername(username);
@@ -390,6 +403,7 @@ public class UtenteLogic {
 				} catch (SQLException e) {
 				  System.out.println(e.getMessage());
 				}
+		c.setCliente(name, surname, email, address, telefono, id);
 		id++;
 	}
 	
@@ -490,27 +504,22 @@ public class UtenteLogic {
 	//-----------------------------------------------------------------------------------------
 	//------------------------METODO DI ELIMINAZIONE DELL'UTENTE-------------------------------
 	//-----------------------------------------------------------------------------------------
-		public void eliminaUtente(int idUtente) {
-			
-			try {
-				System.out.println("CHIAMO METODO ELIMINAZIONE NEGOZIO");
-				nl.eliminaProprietario(idUtente);
-				String query = "DELETE FROM UTENTI WHERE ID = " + idUtente;
+	public void eliminaUtente(int idUtente) {
+	    nl.eliminaProprietario(idUtente);
 
-				Connection conn = DriverManager.getConnection(DB_URL); 
-			
-				Statement st = conn.createStatement();
-				st.executeUpdate(query);
-				
-				
-				//chiusura connessione 
-				conn.close();
-				id--;
-				
-			}catch (SQLException e) {
-			  System.out.println(e.getMessage());
-			}
-		}
+	    String query = "DELETE FROM UTENTI WHERE ID = ?";
+
+	    try (Connection conn = DriverManager.getConnection(DB_URL);
+	         PreparedStatement ps = conn.prepareStatement(query)) {
+
+	        ps.setInt(1, idUtente);
+	        ps.executeUpdate();
+	        id--;
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+	}
 		
 	//-----------------------------------------------------------------------------------------
 	//------------------METODO DI AGGUINTA DEL PRODOTTO AL CARRELLO----------------------------

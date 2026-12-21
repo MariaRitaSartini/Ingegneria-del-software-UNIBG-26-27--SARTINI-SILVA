@@ -30,6 +30,9 @@ public class Commerciante extends Utente{
 	    pw=pw;
 	}
 	
+	public void setIdNegozio(int id){
+		myNegozio.setId(id);
+	}
 	
 	
 }

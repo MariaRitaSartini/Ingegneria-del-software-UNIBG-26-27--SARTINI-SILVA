@@ -25,7 +25,7 @@ public class BuyerView implements View{
 	//METODO DI REGISTRAZIONE AL SISTEMA
 	@Override
 	public void register(String name, String surname,String email, String address, String telefono, String username, String pw) {		
-		log.createCliente(name, surname, email, address, telefono, username, pw);
+		log.createCliente(this.client, name, surname, email, address, telefono, username, pw);
 	}
 	
 	//METODO DI LOG IN AL SISTEMA

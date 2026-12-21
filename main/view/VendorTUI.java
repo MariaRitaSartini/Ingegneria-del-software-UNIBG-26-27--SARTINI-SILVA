@@ -34,9 +34,11 @@ public class VendorTUI extends BaseTUI {
 			System.out.println("3) Mostra il mio negozio");
 			System.out.println("4) Modifica negozio");
 			System.out.println("5) Elimina negozio");
-			// Prodotti e catalogo: aggiungere qui quando i metodi della view saranno implementati
+			System.out.println("6) Aggiungi prodotto");
+			System.out.println("7) Modifica prodotto");
+			System.out.println("8) Elimina prodotto");
 			System.out.println("0) Logout");
-			int choice = in.readInt("Scelta: ", 0, 5);
+			int choice = in.readInt("Scelta: ", 0, 8);
 
 			try {
 				switch (choice) {
@@ -57,6 +59,15 @@ public class VendorTUI extends BaseTUI {
 						vendorView.eliminaNegozio();
 						System.out.println("Negozio eliminato.");
 					}
+					break;
+				case 6:
+					creaProdotto();
+					break;
+				case 7:
+					modificaProdotto();
+					break;
+				case 8:
+					eliminaProdotto();
 					break;
 				default:
 					logout = true;
@@ -97,6 +108,66 @@ public class VendorTUI extends BaseTUI {
 		}
 		vendorView.modificaNegozio(option, newData);
 		System.out.println("Negozio aggiornato.");
+	}
+
+	/** Il prodotto appartiene al negozio del commerciante: serve che ne abbia uno. */
+	private int idMioNegozio() {
+		if (vendorView.vendor.myNegozio == null) {
+			throw new IllegalStateException("Non hai ancora un negozio");
+		}
+		return vendorView.vendor.myNegozio.id;
+	}
+
+	private void creaProdotto() {
+		System.out.println("\n--- Aggiungi prodotto ---");
+		int idNegozio = idMioNegozio();
+		String nome = in.readNonEmpty("Nome prodotto: ");
+		String descrizione = in.readNonEmpty("Descrizione: ");
+		double prezzo = in.readPositiveDouble("Prezzo: ");
+		int quantita = in.readNonNegativeInt("Quantita' disponibile: ");
+		vendorView.creaProdotto(idNegozio, nome, descrizione, prezzo, quantita);
+		System.out.println("Prodotto creato.");
+	}
+
+	private void modificaProdotto() {
+		System.out.println("\n--- Modifica prodotto ---");
+		idMioNegozio(); // controlla solo che esista un negozio
+		int idProdotto = in.readInt("ID del prodotto da modificare: ");
+
+		System.out.println("1) Nome");
+		System.out.println("2) Descrizione");
+		System.out.println("3) Prezzo");
+		System.out.println("4) Quantita'");
+		System.out.println("0) Indietro");
+		int option = in.readInt("Scelta: ", 0, 4);
+
+		// IMPORTANTE: la view fa il cast (double) / (int) su newData,
+		// quindi qui passo un Double per il prezzo e un Integer per la quantita'.
+		Object newData;
+		switch (option) {
+		case 0:
+			return;
+		case 3:
+			newData = Double.valueOf(in.readPositiveDouble("Nuovo prezzo: "));
+			break;
+		case 4:
+			newData = Integer.valueOf(in.readNonNegativeInt("Nuova quantita': "));
+			break;
+		default:
+			newData = in.readNonEmpty("Nuovo valore: ");
+		}
+		vendorView.updateProdotto(option, idProdotto, newData);
+		System.out.println("Prodotto aggiornato.");
+	}
+
+	private void eliminaProdotto() {
+		System.out.println("\n--- Elimina prodotto ---");
+		idMioNegozio();
+		int idProdotto = in.readInt("ID del prodotto da eliminare: ");
+		if (in.readYesNo("Sei sicuro di voler eliminare il prodotto " + idProdotto + "?")) {
+			vendorView.deleteProdotto(idProdotto);
+			System.out.println("Prodotto eliminato.");
+		}
 	}
 
 	/** Mostra le categorie disponibili e fa scegliere. ASSUNZIONE: Categoria e' un enum. */

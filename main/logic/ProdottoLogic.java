@@ -2,6 +2,7 @@ package logic;
 
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
@@ -38,7 +39,8 @@ public class ProdottoLogic {
 			}else {
 				this.id=0;
 			}
-
+			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}	
@@ -70,6 +72,7 @@ public class ProdottoLogic {
 				result=rs.getInt("ID");
 			}
 
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -89,7 +92,8 @@ public class ProdottoLogic {
 				result=rs.getString("NOME");
 				System.out.println("IL NOME DEL PRODOTTO è: "+ result);
 			}
-
+			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -109,6 +113,8 @@ public class ProdottoLogic {
 				result=rs.getString("DESCRIZIONE");
 				System.out.println("LA DESCRIZIONE DEL PRODOTTO è: "+ result);
 			}
+			
+			conn.close();
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -128,6 +134,7 @@ public class ProdottoLogic {
 				result=rs.getDouble("PREZZO");
 				System.out.println("IL PREZZO DEL PRODOTTO è: "+ result);
 			}
+			conn.close();			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -149,6 +156,9 @@ public class ProdottoLogic {
 				result=rs.getInt("QUANTITA");
 				System.out.println("LA QUANTITA' DEL PRODOTTO è: "+ result);
 			}
+			
+			conn.close();
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -168,6 +178,9 @@ public class ProdottoLogic {
 				result=rs.getInt("ID_NEGOZIO");
 				System.out.println("L'ID_NEGOZIO DEL PRODOTTO è: "+ result);
 			}
+			
+			conn.close();
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -186,6 +199,8 @@ public class ProdottoLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
+			conn.close();
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -200,6 +215,8 @@ public class ProdottoLogic {
 
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
+			
+			conn.close();
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -216,6 +233,8 @@ public class ProdottoLogic {
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
 			
+			conn.close();
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -230,6 +249,8 @@ public class ProdottoLogic {
 
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
+			
+			conn.close();
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -246,6 +267,8 @@ public class ProdottoLogic {
 
 			Statement st = conn.createStatement();
 			st.executeUpdate(query);
+			
+			conn.close();
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -330,50 +353,46 @@ public class ProdottoLogic {
 	//-----------------------METODO DI ELIMINAZIONE DEL PRODOTTO-------------------------------
 	//-----------------------------------------------------------------------------------------
 	public void eliminaProdotto(int id) {
-		System.out.println("METODO DIRETTO ELIMINAZIONE PRODOTTO");
-		try {
-			String query = "DELETE FROM PRODOTTO WHERE ID = " + id;
+	    String query = "DELETE FROM PRODOTTO WHERE ID = ?";
 
-			Connection conn = DriverManager.getConnection(DB_URL); 
-		
-			Statement st = conn.createStatement();
-			st.executeUpdate(query);
-		 
-			//chiusura connessione 
-			conn.close();
-	
-			this.id--;
-			
-		}catch (SQLException e) {
-		  System.out.println(e.getMessage());
-		}
+	    try (Connection conn = DriverManager.getConnection(DB_URL);
+	         PreparedStatement ps = conn.prepareStatement(query)) {
+
+	        ps.setInt(1, id);
+	        ps.executeUpdate();
+	        this.id--;
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
 	}
 	
 	//-----------------------------------------------------------------------------------------
 	//---------------METODO DI ELIMINAZIONE DEI PRODOTTO DI UN NEGOZIO ELIMINATO---------------	
 	//-----------------------------------------------------------------------------------------
-		public void eliminaProdNegozio(int id) {
-			String query = "SELECT ID FROM PRODOTTO WHERE ID_NEGOZIO =" +id;
-			int result=0;
-			List<Integer> prodotti=new ArrayList<Integer>();
+	public void eliminaProdNegozio(int id) {
+	    String query = "SELECT ID FROM PRODOTTO WHERE ID_NEGOZIO = ?";
+	    List<Integer> prodotti = new ArrayList<>();
 
-			try (Connection conn = DriverManager.getConnection(DB_URL);
-					Statement st = conn.createStatement();
-					ResultSet rs = st.executeQuery(query)) {
+	    try (Connection conn = DriverManager.getConnection(DB_URL);
+	         PreparedStatement ps = conn.prepareStatement(query)) {
 
-				while (rs.next()) {
-			        result = rs.getInt("ID");
-			        prodotti.add(result);
-			    }
-			} catch (SQLException e) {
-				e.printStackTrace();
-			}
-			
-			for (int idProdotto : prodotti) {
-		        this.eliminaProdotto(idProdotto);
-		        this.id--;
-		    }
-		}
+	        ps.setInt(1, id);
+	        try (ResultSet rs = ps.executeQuery()) {
+	            while (rs.next()) {
+	                prodotti.add(rs.getInt("ID"));
+	            }
+	        }
+
+	    } catch (SQLException e) {
+	        e.printStackTrace();
+	    }
+
+	    for (int idProdotto : prodotti) {
+	        this.eliminaProdotto(idProdotto);
+	        this.id--;
+	    }
+	}
 	
 	//-----------------------------------------------------------------------------------------
 	//---------------------METODO DI CHECK DELLA DISPONIBILITA---------------------------------
@@ -468,7 +487,9 @@ public class ProdottoLogic {
 				    }
 				    System.out.println();
 				}
-				 
+				
+			 conn.close();
+			 
 		}catch (SQLException e) {
 		  System.out.println(e.getMessage());
 		}
