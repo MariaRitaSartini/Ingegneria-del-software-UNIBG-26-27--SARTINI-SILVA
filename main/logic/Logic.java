@@ -122,23 +122,26 @@ public class Logic {
 	
 	
 	//------------------------METODO DI CREAZIONE DEL CLIENTE----------------------------------
-	public void createCliente(Cliente c, String name, String surname, String email, String address, String telefono, String username, String pw) {
-		ul.createCliente(c, name, surname, email, address, telefono, username, pw);
+	public Cliente createCliente(Cliente c, String name, String surname, String email, String address, String telefono, String username, String pw) {
+		return ul.createCliente(c, name, surname, email, address, telefono, username, pw);
 	}
 	
 	
 	
 	//------------------------METODO DI CREAZIONE DEL COMMERCIANTE-----------------------------
-	public void createCommerciante(String name, String surname, String email, String address, String telefono, String username, String pw, Commerciante c) {
-		ul.createCommerciante(name, surname, email, address, telefono, username, pw, c);		
+	public Commerciante createCommerciante(String name, String surname, String email, String address, String telefono, String username, String pw, Commerciante c) {
+		return ul.createCommerciante(name, surname, email, address, telefono, username, pw, c);		
 	}
 	
-	//----------------------------------METODO DI LOGIN----------------------------------------
-	public int login(String nomeUtente, String password) {
-		return ul.login(nomeUtente, password);
+	//-----------------------------METODO DI LOGIN CLIENTE-------------------------------------
+	public Cliente loginCliente(String nomeUtente, String password) {
+		return ul.loginCliente(nomeUtente, password);
 	}
 	
-	
+	//---------------------------METODO DI LOGIN COMMERCIANTE----------------------------------
+	public Commerciante loginCommerciante(String nomeUtente, String password) {
+		return ul.loginCommerciante(nomeUtente, password);
+	}
 	
 	//------------------------METODO DI ELIMINAZIONE DELL'UTENTE-------------------------------
 	public void eliminaUtente(int idUtente) {
@@ -153,6 +156,11 @@ public class Logic {
 	//--------------------METODO DI RIMOZIONE DEL PRODOTTO DAL CARRELLO------------------------
 	public void rimuoviProdotto(int idProdotto, int quantity, Cliente c) {
 		ul.rimuoviProdotto(idProdotto, quantity, c);
+	}
+	
+	//------------------------METODO DI STAMPA CARRELLO----------------------------------------
+	public void printCarrello(Cliente c) {
+		ul.printCarrello(c);
 	}
 	
 //-------------------------------------------------------------------------------------------------
@@ -391,14 +399,17 @@ public class Logic {
 		}
 		
 		//-------------------------METODO DI ACQUISTO DI UN CARRELLO-----------------------------------
-		public void buyChart(Cliente c) {
-			ol.buyChart(c);
+		public void buyChart(Cliente c, String indirizzo) {
+			ol.buyChart(c, indirizzo);
 		}		
 		
 		//-----------------------AGGIORNAMENTO DELLO STATO DI UN ORDINE--------------------------------
 		public void aggiornamentoStato(int stato, int idOrdine) {
-			//PREVISTO UTILIZZO DEI COMMERCIANTI PER TRACCIARE STATO ORDINE
 			ol.aggiornamentoStato(stato, idOrdine);
+		}
+		
+		public void aggiornaConsegna(int idOrdine, String indirizzo) {
+			ol.aggiornaIndirizzo(idOrdine, indirizzo);
 		}
 		
 		

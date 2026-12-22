@@ -8,6 +8,9 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
 
 import model.Categoria;
 import model.Cliente;
@@ -16,6 +19,7 @@ import model.Commerciante;
 //Si attiva quando un utente effettua una richiesta di registrazione, svolge 
 //la creazione di un nuovo oggetto di tipo Utente e passa gli attributi al db
 //per aggiunta di una riga.
+import model.Operazioni;
 
 //creazione con SINGLETON
 
@@ -23,19 +27,24 @@ public class UtenteLogic {
 	//questi sono gli attributi che dovranno essere assegnati all'oggetto utente, la 
 	//struttura potrebbe cambiare in seguito all'impelmentazione della GUI e al collegamento 
 	//di essa con la logica. 
+	
+	//ID DI ASSEGNAZIONE
 	private int id=0;
 	
-			
-
+	//ISTANZE DELLE LOGICHE
 	public NegozioLogic nl;
 	public ProdottoLogic pl;
 	
-	// Unica istanza della classe
+	// UNICA ISTANZA DELLA CLASSE
     private static UtenteLogic instance;
     
   //INDIRIZZO DB
   	String DB_REL_FILE = "database.db3";
   	String DB_URL = "jdbc:sqlite:" + DB_REL_FILE;
+  	
+  	//LISTE DI OGGETTI CREATI
+  	public List<Cliente> clienti;
+  	public List<Commerciante> commercianti;
 
     // Costruttore privato
     private UtenteLogic() {
@@ -58,6 +67,9 @@ public class UtenteLogic {
 	    
     	nl=NegozioLogic.getInstance();
     	pl=ProdottoLogic.getInstance();
+    	this.clienti=new ArrayList<Cliente>();
+    	this.commercianti=new ArrayList<Commerciante>();
+    	
     }
 
     // Metodo per ottenere l'istanza
@@ -221,6 +233,8 @@ public class UtenteLogic {
     
  //SET NOME
     public void setNome(int id, String nuovoNome) {
+    	boolean updated=false;
+    	
     	String query = "UPDATE UTENTI SET NOME = '" + nuovoNome +
                 "' WHERE ID = " + id;
 
@@ -230,6 +244,24 @@ public class UtenteLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+			
+			while(!updated) {
+	        	for(int i=0; i<clienti.size(); i++) {
+		        	if(clienti.get(i).id==id) {
+		        		clienti.get(i).setNome(nuovoNome);
+		        		updated=true;
+		        		break;
+		        	}
+		        }
+	        	for(int i=0; i<commercianti.size(); i++) {
+	        		if(commercianti.get(i).id==id) {
+	        			commercianti.get(i).setNome(nuovoNome);
+	        			updated=true;
+	        			break;
+	        		}		
+	        	}
+	        }
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -237,6 +269,7 @@ public class UtenteLogic {
     
   //SET COGNOME
     public void setCognome(int id, String nuovoCognome) {
+    	boolean updated=false;
     	String query = "UPDATE UTENTI SET COGNOME = '" + nuovoCognome +
                 "' WHERE ID = " + id;
 
@@ -246,6 +279,23 @@ public class UtenteLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+			
+			while(!updated) {
+	        	for(int i=0; i<clienti.size(); i++) {
+		        	if(clienti.get(i).id==id) {
+		        		clienti.get(i).setCognome(nuovoCognome);
+		        		updated=true;
+		        		break;
+		        	}
+		        }
+	        	for(int i=0; i<commercianti.size(); i++) {
+	        		if(commercianti.get(i).id==id) {
+	        			commercianti.get(i).setCognome(nuovoCognome);
+	        			updated=true;
+	        			break;
+	        		}		
+	        	}
+	        }
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -253,6 +303,7 @@ public class UtenteLogic {
     
   //SET EMAIL
     public void setEmail(int id, String nuovaEmail) {
+    	boolean updated=false;
     	String query = "UPDATE UTENTI SET EMAIL = '" + nuovaEmail +
                 "' WHERE ID = " + id;
 
@@ -262,6 +313,23 @@ public class UtenteLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+			
+			while(!updated) {
+	        	for(int i=0; i<clienti.size(); i++) {
+		        	if(clienti.get(i).id==id) {
+		        		clienti.get(i).setEmail(nuovaEmail);
+		        		updated=true;
+		        		break;
+		        	}
+		        }
+	        	for(int i=0; i<commercianti.size(); i++) {
+	        		if(commercianti.get(i).id==id) {
+	        			commercianti.get(i).setEmail(nuovaEmail);
+	        			updated=true;
+	        			break;
+	        		}		
+	        	}
+	        }
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -269,6 +337,7 @@ public class UtenteLogic {
     
   //SET TELEFONO
     public void setTelefono(int id, String nuovoTelefono) {
+    	boolean updated=false;
     	String query = "UPDATE UTENTI SET TELEFONO = '" + nuovoTelefono +
                 "' WHERE ID = " + id;
 
@@ -278,6 +347,23 @@ public class UtenteLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+			
+			while(!updated) {
+	        	for(int i=0; i<clienti.size(); i++) {
+		        	if(clienti.get(i).id==id) {
+		        		clienti.get(i).setTelefono(nuovoTelefono);
+		        		updated=true;
+		        		break;
+		        	}
+		        }
+	        	for(int i=0; i<commercianti.size(); i++) {
+	        		if(commercianti.get(i).id==id) {
+	        			commercianti.get(i).setTelefono(nuovoTelefono);
+	        			updated=true;
+	        			break;
+	        		}		
+	        	}
+	        }
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -285,6 +371,8 @@ public class UtenteLogic {
     
   //SET INDIRIZZO
     public void setDomicilio(int id, String nuovoDomicilio) {
+    	boolean updated=false;
+    	
     	String query = "UPDATE UTENTI SET DOMICILIO = '" + nuovoDomicilio +
                 "' WHERE ID = " + id;
     	
@@ -294,6 +382,23 @@ public class UtenteLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+		while(!updated) {
+	       	for(int i=0; i<clienti.size(); i++) {
+		       	if(clienti.get(i).id==id) {
+		       		clienti.get(i).addIndirizzo(nuovoDomicilio);
+		       		updated=true;
+		       		break;
+		       	}
+		     }
+	       	for(int i=0; i<commercianti.size(); i++) {
+	       		if(commercianti.get(i).id==id) {
+	       			commercianti.get(i).addIndirizzo(nuovoDomicilio);
+	       			updated=true;
+	       			break;
+	         }		
+	       	}
+	       }
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -301,6 +406,7 @@ public class UtenteLogic {
     
   //SET USERNAME
     public void setUsername(int id, String nuovoUsername) {
+    	boolean updated=false;
     	
     	//CHECK ESISTENZA USERNAME
     	boolean esiste=checkUsername(nuovoUsername);
@@ -317,6 +423,24 @@ public class UtenteLogic {
     			st.executeUpdate(query);
     			
     			conn.close();
+    			
+    			while(!updated) {
+    	        	for(int i=0; i<clienti.size(); i++) {
+    		        	if(clienti.get(i).id==id) {
+    		        		clienti.get(i).setUsername(nuovoUsername);
+    		        		updated=true;
+    		        		break;
+    		        	}
+    		        }
+    	        	for(int i=0; i<commercianti.size(); i++) {
+    	        		if(commercianti.get(i).id==id) {
+    	        			commercianti.get(i).setUsername(nuovoUsername);
+    	        			updated=true;
+    	        			break;
+    	        		}		
+    	        	}
+    	        }
+    			
     		} catch (SQLException e) {
     			e.printStackTrace();
     		}
@@ -325,6 +449,8 @@ public class UtenteLogic {
     
     //SET PASSWORD
     public void setPw(int id, String nuovaPw) {
+    	boolean updated=false;
+    	
     	String query = "UPDATE UTENTI SET PASSWORD = '" + nuovaPw +
                 "' WHERE ID = " + id;
 		String result=null;
@@ -335,6 +461,24 @@ public class UtenteLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+			
+			while(!updated) {
+	        	for(int i=0; i<clienti.size(); i++) {
+		        	if(clienti.get(i).id==id) {
+		        		clienti.get(i).setPw(nuovaPw);
+		        		updated=true;
+		        		break;
+		        	}
+		        }
+	        	for(int i=0; i<commercianti.size(); i++) {
+	        		if(commercianti.get(i).id==id) {
+	        			commercianti.get(i).setPw(nuovaPw);
+	        			updated=true;
+	        			break;
+	        		}		
+	        	}
+	        }
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -369,7 +513,7 @@ public class UtenteLogic {
 	//-----------------------------------------------------------------------------------------
 	//------------------------METODO DI CREAZIONE DEL CLIENTE----------------------------------
 	//-----------------------------------------------------------------------------------------
-	public void createCliente(Cliente c, String name, String surname, String email, String address, String telefono, String username, String pw) {
+	public Cliente createCliente(Cliente c, String name, String surname, String email, String address, String telefono, String username, String pw) {
 		
 		//AGGIUNTA NEL DATABASE
 		try {
@@ -399,12 +543,15 @@ public class UtenteLogic {
 				 
 				//chiusura connessione 
 				conn.close();
-				
+				c=new Cliente();
+				clienti.add(c);
 				} catch (SQLException e) {
 				  System.out.println(e.getMessage());
 				}
 		c.setCliente(name, surname, email, address, telefono, id);
 		id++;
+		
+		return c;
 	}
 	
 	
@@ -412,7 +559,7 @@ public class UtenteLogic {
 	//-----------------------------------------------------------------------------------------
 	//------------------------METODO DI CREAZIONE DEL COMMERCIANTE-----------------------------
 	//-----------------------------------------------------------------------------------------
-	public void createCommerciante(String name, String surname, String email, String address, String telefono, String username, String pw, Commerciante c) {
+	public Commerciante createCommerciante(String name, String surname, String email, String address, String telefono, String username, String pw, Commerciante c) {
 		
 		//AGGIUNTA NEL DATABASE
 		try {
@@ -440,6 +587,8 @@ public class UtenteLogic {
 			 
 			//chiusura connessione 
 			conn.close();
+			c=new Commerciante();
+			commercianti.add(c);
 			
 			} catch (SQLException e) {
 			  System.out.println(e.getMessage());
@@ -450,13 +599,15 @@ public class UtenteLogic {
 		c.setPw(pw);
 		
 		id++;
+		return c;
 		
 	}
 	
+	
 	//-----------------------------------------------------------------------------------------
-	//----------------------------------METODO DI LOGIN----------------------------------------
+	//------------------------------METODO DI LOGIN PER CLIENTE--------------------------------
 	//-----------------------------------------------------------------------------------------
-	public int login(String nomeUtente, String password) {
+	public Cliente loginCliente(String nomeUtente, String password) {
 		try {
 			Connection conn = DriverManager.getConnection(DB_URL);
 			
@@ -467,22 +618,21 @@ public class UtenteLogic {
 			if (rs.next()) {
 		        String pw = rs.getString("PASSWORD");
 		        if(pw.equals(password)) {
-		        	query= "SELECT ID FROM UTENTI WHERE USERNAME = '" + nomeUtente + "'";
-					st = conn.createStatement();
-					rs = st.executeQuery(query);
-					int result=rs.getInt("ID");
+		        	for(int i=0; i<clienti.size(); i++) {
+		        		if(clienti.get(i).username.equals(nomeUtente)) {
+		        			//chiusura connessione 
+							conn.close();
+		        			return clienti.get(i);
+		        		}
+		        	}
 					
-					//chiusura connessione 
-					conn.close();
-					
-					return result;
 		        }else {
 		        	System.out.println("Password inesatta");
 		        	
 		        	//chiusura connessione 
 					conn.close();
 					
-		        	return -1;
+		        	return null;
 		        }
 		    } else {
 		        System.out.println("Utente non trovato");
@@ -490,22 +640,81 @@ public class UtenteLogic {
 		      //chiusura connessione 
 				conn.close();
 				
-		        return -2;
+		        return null;
 		    }
 			
 			
 			} catch (SQLException e) {
 			  System.out.println(e.getMessage());
-			  return -3;
+			  return null;
 			}
+		return null;
 	}
 	
+	
+	//-----------------------------------------------------------------------------------------
+	//------------------------METODO DI LOGIN PER COMMERCIANTE---------------------------------
+	//-----------------------------------------------------------------------------------------
+	public Commerciante loginCommerciante(String nomeUtente, String password) {
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL);
+			
+			String query= "SELECT PASSWORD FROM UTENTI WHERE USERNAME = '" + nomeUtente + "'";
+			Statement st = conn.createStatement();
+			ResultSet rs = st.executeQuery(query);
+			
+			if (rs.next()) {
+		        String pw = rs.getString("PASSWORD");
+		        if(pw.equals(password)) {
+		        	for(int i=0; i<commercianti.size(); i++) {
+		        		if(commercianti.get(i).username.equals(nomeUtente)) {
+		        			//chiusura connessione 
+							conn.close();
+		        			return commercianti.get(i);
+		        		}
+		        	}
+					
+		        }else {
+		        	System.out.println("Password inesatta");
+		        	
+		        	//chiusura connessione 
+					conn.close();
+					
+		        	return null;
+		        }
+		    } else {
+		        System.out.println("Utente non trovato");
+		        
+		      //chiusura connessione 
+				conn.close();
+				
+		        return null;
+		    }
+			
+			
+			} catch (SQLException e) {
+			  System.out.println(e.getMessage());
+			  return null;
+			}
+		return null;
+	}
+	
+	public Commerciante getProprietario(int id) {
+		for(int i=0; i<commercianti.size(); i++) {
+			if(commercianti.get(i).id==id) {
+				return commercianti.get(i);
+			}
+		}
+		return null;
+	}
 	
 	//-----------------------------------------------------------------------------------------
 	//------------------------METODO DI ELIMINAZIONE DELL'UTENTE-------------------------------
 	//-----------------------------------------------------------------------------------------
 	public void eliminaUtente(int idUtente) {
 	    nl.eliminaProprietario(idUtente);
+	    
+	    boolean deleted=false;
 
 	    String query = "DELETE FROM UTENTI WHERE ID = ?";
 
@@ -514,6 +723,21 @@ public class UtenteLogic {
 
 	        ps.setInt(1, idUtente);
 	        ps.executeUpdate();
+	        
+	        while(!deleted) {
+	        	for(int i=0; i<clienti.size(); i++) {
+		        	if(clienti.get(i).id==idUtente) {
+		        		clienti.remove(i);
+		        		deleted=true;
+		        	}
+		        }
+	        	for(int i=0; i<commercianti.size(); i++) {
+	        		if(commercianti.get(i).id==idUtente) {
+	        			commercianti.remove(i);
+	        			deleted=true;
+	        		}		
+	        	}
+	        }
 	        id--;
 
 	    } catch (SQLException e) {
@@ -531,7 +755,8 @@ public class UtenteLogic {
 			System.out.println("check prima di aggiungere al carrello");
 			disp=pl.isAvailableFor(idProdotto, quantity);
 			if(disp) {
-				c.myChart.addToChart(idProdotto, quantity);;
+				c.myChart.addToChart(idProdotto, quantity);
+				pl.aggiornaProdotto(idProdotto, quantity, Operazioni.ACQUISTO);
 			}else {
 				System.out.println("Ci dispiace, puoi acquistare al massimo "+pl.getQuantity(idProdotto)+" unità di prodotto");
 			}
@@ -545,6 +770,7 @@ public class UtenteLogic {
 	//-----------------------------------------------------------------------------------------
 	public void rimuoviProdotto(int idProdotto, int quantity, Cliente c) {
 		c.myChart.removeFromChart(idProdotto, quantity);
+		pl.aggiornaProdotto(idProdotto, quantity, Operazioni.RESTOCK);
 	}
 	
 	//-----------------------------------------------------------------------------------------
@@ -581,5 +807,19 @@ public class UtenteLogic {
 		public void printNegozi() {
 			nl.print();
 		} 
+	
+	//-----------------------------------------------------------------------------------------
+	//-------------------------------VISUALIZZAZIONE CARRELLO----------------------------------
+	//-----------------------------------------------------------------------------------------
+		public void printCarrello(Cliente c) {
+			for (Map.Entry<Integer, Integer> elemento : c.myChart.prodotti.entrySet()) {
+			    int chiave = elemento.getKey();
+			    int valore = elemento.getValue();
+			    
+			    String nomeArticolo=pl.getNome(chiave);
+
+			    System.out.println("ARTICOLO: " +nomeArticolo+ "               UNITA' " + valore);
+			}
+		}
 
 }

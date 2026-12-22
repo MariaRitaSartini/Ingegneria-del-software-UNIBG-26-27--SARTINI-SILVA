@@ -13,26 +13,31 @@ public class VendorView implements View{
 	//ISTANZA LOGICA
 	Logic log;
 
-	Commerciante vendor;
+	Commerciante vendor; //creato nella utente logic
 	
 	
 	//COSTRUTTORE
 	public VendorView() {
 		log=Logic.getInstance();
-		vendor=new Commerciante();
 	}
 	
 	//METODO DI REGISTRAZIONE AL SISTEMA
 	@Override
 	public void register(String name, String surname, String email, String address, String telefono, String  username, String  pw) {
-		log.createCommerciante(name, surname, email, address, telefono, username, pw, vendor);
+		this.vendor= log.createCommerciante(name, surname, email, address, telefono, username, pw, vendor);
 	}
 	
 	//METODO DI LOG IN AL SISTEMA
 	@Override
-	public int logIn(String username, String pw) {
-		return log.login(username, pw);
+	public void logIn(String username, String pw) {
 	}
+	
+	//METODO DI LOG IN COMMERCIANTE
+	public Commerciante loginCommerciante(String username, String pw) {
+		this.vendor=log.loginCommerciante(username, pw);
+		return this.vendor;
+	}
+	
 	
 	//METODO DI APERTURA AREA PERSONALE
 	@Override
@@ -132,6 +137,17 @@ public class VendorView implements View{
 	public void deleteProdotto(int idProdotto) {
 		log.eliminaProdotto(idProdotto);
 	}
+
+	public void aggiornaStatoOrdine(int idOrdine, int stato) {
+	    if (vendor.myNegozio == null) {
+	        throw new IllegalStateException("Non hai ancora un negozio");
+	    }
+	    if (log.getNegozio(idOrdine) != vendor.myNegozio.id) {
+	        throw new IllegalArgumentException("Ordine non trovato nel tuo negozio");
+	    }
+	    log.aggiornamentoStato(stato, idOrdine);
+	}
+	
 	
 	//METODO DI CREAZIONE CATALOGO
 	public void creaCatalogo() {}

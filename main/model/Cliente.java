@@ -2,7 +2,7 @@ package model;
 
 public class Cliente extends Utente{
 	
-	String username;
+	public String username;
 	String pw;
 	public String indirizzo;
 	public int id;
@@ -23,7 +23,7 @@ public class Cliente extends Utente{
 		this.nome=nome;
 		this.cognome=cognome;
 		this.email=email;
-		this.indirizzo=indirizzo;
+		this.indirizzi.add(indirizzo);
 		this.telefono=telefono;
 		this.id=id;
 	}
@@ -34,6 +34,14 @@ public class Cliente extends Utente{
 	
 	public void setPw(String pw) {
 		this.pw=pw;
+	}
+	
+	public void setIndirizzo(String indirizzo) {
+	    this.indirizzo = indirizzo;
+	}
+
+	public void setId(int id) {
+	    this.id = id;
 	}
 
 }

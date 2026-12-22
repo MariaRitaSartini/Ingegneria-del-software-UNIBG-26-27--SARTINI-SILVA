@@ -54,20 +54,19 @@ public abstract class BaseTUI {
 		}
 	}
 
-	private void doLogin() {
-		System.out.println("\n--- Login ---");
-		String username = in.readNonEmpty("Username: ");
-		String pw = in.readNonEmpty("Password: ");
+	protected abstract boolean login(String username, String pw);
 
-		int id = view.logIn(username, pw);
-		// ASSUNZIONE: logIn restituisce l'id dell'utente (>0) se ok, un valore <=0 se fallisce.
-		if (id > 0) {
-			onLogin(id);
-			System.out.println("Login effettuato. Benvenuto, " + username + "!");
-			sessionMenu();
-		} else {
-			System.out.println("Credenziali non valide.");
-		}
+	private void doLogin() {
+	    System.out.println("\n--- Login ---");
+	    String username = in.readNonEmpty("Username: ");
+	    String pw = in.readNonEmpty("Password: ");
+
+	    if (login(username, pw)) {
+	        System.out.println("Login effettuato. Benvenuto, " + username + "!");
+	        sessionMenu();
+	    } else {
+	        System.out.println("Credenziali non valide.");
+	    }
 	}
 
 	private void doRegister() {

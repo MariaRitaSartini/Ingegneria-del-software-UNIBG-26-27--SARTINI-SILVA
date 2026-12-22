@@ -7,7 +7,7 @@ public interface View {
 	public void register(String name, String surname,String email, String address, String telefono, String username, String pw);
 		
 	//METODO DI LOGIN
-	public int logIn(String username, String pw);
+	public void logIn(String username, String pw);
 
 	//METODO DI UPDATE
 	public void update(int option, String newData);

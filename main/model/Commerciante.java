@@ -1,5 +1,7 @@
 package model;
 
+import java.util.ArrayList;
+
 public class Commerciante extends Utente{
 	
 	public Negozio myNegozio;
@@ -17,7 +19,8 @@ public class Commerciante extends Utente{
 		this.nome=nome;
 		this.cognome=cognome;
 		this.email=email;
-		this.indirizzo=indirizzo;
+		this.indirizzi=new ArrayList<String>();
+		this.indirizzi.add(indirizzo);
 		this.telefono=telefono;
 		this.id=id;
 	}

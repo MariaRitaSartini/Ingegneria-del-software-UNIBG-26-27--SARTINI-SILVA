@@ -12,6 +12,7 @@ import java.util.Map;
 
 import model.Carrello;
 import model.Cliente;
+import model.Ordine;
 
 public class OrdineLogic {
 	//INDIRIZZO DB
@@ -28,6 +29,9 @@ public class OrdineLogic {
 	//ID CREAZIONE PRODOTTI
 	int id=0;
 	Date data;
+	
+	//OGGETTI CREATI
+	public List<Ordine> ordini;
 	
 	//COSTRUTTORE
 	private OrdineLogic() {
@@ -49,6 +53,7 @@ public class OrdineLogic {
 		}	
 		pl=ProdottoLogic.getInstance();
 		dl= DettaglioLogic.getInstance();
+		ordini=new ArrayList<Ordine>();
 	}
 	
 	public static OrdineLogic getInstance() {
@@ -261,7 +266,11 @@ public class OrdineLogic {
 					
 					Statement st = conn.createStatement();
 					st.executeUpdate(query);
-						 
+					
+					Ordine o =new Ordine(this.id, (java.sql.Date) data, indirizzo, c.id, idNegozio);
+					
+					ordini.add(o);
+					
 					//chiusura connessione 
 					conn.close();
 						
@@ -282,7 +291,7 @@ public class OrdineLogic {
 	//---------------------------------------------------------------------------------------------
 	//-------------------------METODO DI ACQUISTO DI UN CARRELLO-----------------------------------
 	//---------------------------------------------------------------------------------------------
-	public void buyChart(Cliente c) {
+	public void buyChart(Cliente c, String indirizzo) {
 		//LISTA NEGOZI FORNITORI
 		List<Integer> idNegozi=new ArrayList<Integer>();
 		//ITERAZIONE DEGLI ELEMENTI
@@ -296,7 +305,7 @@ public class OrdineLogic {
 		    	dl.creaDettaglio(idOrdine, chiave, valore, prezzo);
 		    }else {
 		    	idNegozi.add(i);
-		    	creaOrdine(c, i, c.indirizzo);
+		    	creaOrdine(c, i, indirizzo);
 		    }
 		}
 	}
@@ -321,6 +330,12 @@ public class OrdineLogic {
 				 
 			//chiusura connessione 
 			conn.close();
+			
+			for(int i=0; i<ordini.size(); i++) {
+				if(ordini.get(i).id==idOrdine) {
+					ordini.get(i).setStato(stato);
+				}
+			}
 				
 			} catch (SQLException e) {
 			  System.out.println(e.getMessage());
@@ -328,5 +343,32 @@ public class OrdineLogic {
 		
 	}
 	
+	//---------------------------------------------------------------------------------------------
+	//---------------------------MODIFICA INDIRIZZO DI CONSEGNA------------------------------------
+	//---------------------------------------------------------------------------------------------
+	public void aggiornaIndirizzo(int idOrdine, String indirizzo) {
+		try {
+			Connection conn = DriverManager.getConnection(DB_URL); 
+					
+			//query
+			String query = "UPDATE ORDINE SET INDIRIZZO = "+indirizzo+" WHERE ID_ORDINE = "+idOrdine;
+
+			
+			Statement st = conn.createStatement();
+			st.executeUpdate(query);
+				 
+			//chiusura connessione 
+			conn.close();
+			
+			for(int i=0; i<ordini.size(); i++) {
+				if(ordini.get(i).id==idOrdine) {
+					ordini.get(i).setAddress(indirizzo);
+				}
+			}
+				
+			} catch (SQLException e) {
+			  System.out.println(e.getMessage());
+			}
+	}
 	
 }

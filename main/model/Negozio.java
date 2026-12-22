@@ -36,4 +36,23 @@ public class Negozio {
 		this.id=id;
 	}
 
+	public void setNome(String nome) {
+	    this.nome = nome;
+	}
+
+	public void setCategoria(Categoria categoria) {
+	    this.categoria = categoria;
+	}
+
+	public void setEmail(String email) {
+	    this.email = email;
+	}
+
+	public void setTelefono(String telefono) {
+	    this.telefono = telefono;
+	}
+	
+	public void setMyProprietario(Commerciante myProprietario) {
+	    this.myProprietario = myProprietario;
+	}
 }

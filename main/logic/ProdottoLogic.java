@@ -11,6 +11,7 @@ import java.util.List;
 
 import model.Carrello;
 import model.Operazioni;
+import model.Prodotto;
 
 //SINGLETON
 
@@ -25,6 +26,9 @@ public class ProdottoLogic {
 
 	// UNICA ISTANZA DELLA CLASSE
 	private static ProdottoLogic instance;
+	
+	//LISTA DI PRODOTTI CREATI
+	List<Prodotto> prodotti;
 
 	//COSTRUTTORE
 	private ProdottoLogic() {
@@ -44,6 +48,7 @@ public class ProdottoLogic {
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}	
+		prodotti=new ArrayList<Prodotto>();
 	}
 
 	//GETTER DELL'ISTANZA
@@ -201,6 +206,12 @@ public class ProdottoLogic {
 			
 			conn.close();
 			
+			for(int i=0; i<prodotti.size(); i++) {
+				if(prodotti.get(i).id==id) {
+					prodotti.get(i).setNome(nuovoNome);
+				}
+			}
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -217,6 +228,12 @@ public class ProdottoLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+			
+			for(int i=0; i<prodotti.size(); i++) {
+				if(prodotti.get(i).id==id) {
+					prodotti.get(i).setDescrizione(nuovaDescrizione);
+				}
+			}
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -235,6 +252,12 @@ public class ProdottoLogic {
 			
 			conn.close();
 			
+			for(int i=0; i<prodotti.size(); i++) {
+				if(prodotti.get(i).id==id) {
+					prodotti.get(i).setPrezzo(nuovoPrezzo);
+				}
+			}
+			
 		} catch (SQLException e) {
 			e.printStackTrace();
 		}
@@ -251,6 +274,12 @@ public class ProdottoLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+			
+			for(int i=0; i<prodotti.size(); i++) {
+				if(prodotti.get(i).id==id) {
+					prodotti.get(i).setAvailability(nuovaAvailability);
+				}
+			}
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -269,6 +298,12 @@ public class ProdottoLogic {
 			st.executeUpdate(query);
 			
 			conn.close();
+			
+			for(int i=0; i<prodotti.size(); i++) {
+				if(prodotti.get(i).id==id) {
+					prodotti.get(i).setQuantity(nuovaQuantity);
+				}
+			}
 			
 		} catch (SQLException e) {
 			e.printStackTrace();
@@ -303,6 +338,10 @@ public class ProdottoLogic {
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
 					 
+				Prodotto p=new Prodotto(this.id, nome, descrizione, prezzo, disponibile, quantità, idNegozio);
+				
+				prodotti.add(p);
+				
 				//chiusura connessione 
 				conn.close();
 				
@@ -361,6 +400,13 @@ public class ProdottoLogic {
 	        ps.setInt(1, id);
 	        ps.executeUpdate();
 	        this.id--;
+	        
+	        for(int i=0; i<prodotti.size(); i++) {
+	        	if(prodotti.get(i).id==id) {
+	        		prodotti.remove(i);
+	        		break;
+	        	}
+	        }
 
 	    } catch (SQLException e) {
 	        e.printStackTrace();
@@ -368,7 +414,7 @@ public class ProdottoLogic {
 	}
 	
 	//-----------------------------------------------------------------------------------------
-	//---------------METODO DI ELIMINAZIONE DEI PRODOTTO DI UN NEGOZIO ELIMINATO---------------	
+	//---------------METODO DI ELIMINAZIONE DEI PRODOTTI DI UN NEGOZIO ELIMINATO---------------	
 	//-----------------------------------------------------------------------------------------
 	public void eliminaProdNegozio(int id) {
 	    String query = "SELECT ID FROM PRODOTTO WHERE ID_NEGOZIO = ?";

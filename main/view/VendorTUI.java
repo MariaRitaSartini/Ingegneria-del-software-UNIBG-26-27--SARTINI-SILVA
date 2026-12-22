@@ -1,6 +1,7 @@
 package view;
 
 import model.Categoria;
+import model.Commerciante;
 
 /** Text UI per i commercianti: usa VendorView. */
 public class VendorTUI extends BaseTUI {
@@ -18,10 +19,8 @@ public class VendorTUI extends BaseTUI {
 	}
 
 	@Override
-	protected void onLogin(int userId) {
-		// ASSUNZIONE: la view non salva l'id dopo il login, quindi lo imposto qui.
-		// (VendorView.vendor e' package-private, accessibile perche' siamo nel package view)
-		vendorView.vendor.id = userId;
+	protected boolean login(String username, String pw) {
+		return vendorView.loginCommerciante(username, pw) != null;
 	}
 
 	@Override
@@ -37,8 +36,9 @@ public class VendorTUI extends BaseTUI {
 			System.out.println("6) Aggiungi prodotto");
 			System.out.println("7) Modifica prodotto");
 			System.out.println("8) Elimina prodotto");
+			System.out.println("9) Aggiorna stato di un ordine");
 			System.out.println("0) Logout");
-			int choice = in.readInt("Scelta: ", 0, 8);
+			int choice = in.readInt("Scelta: ", 0, 9);
 
 			try {
 				switch (choice) {
@@ -69,6 +69,9 @@ public class VendorTUI extends BaseTUI {
 				case 8:
 					eliminaProdotto();
 					break;
+				case 9:
+				    aggiornaStatoOrdine();
+				    break;
 				default:
 					logout = true;
 				}
@@ -179,5 +182,23 @@ public class VendorTUI extends BaseTUI {
 		}
 		int idx = in.readInt("Categoria: ", 1, cats.length);
 		return cats[idx - 1];
+	}
+
+	@Override
+	protected void onLogin(int userId) {
+		// TODO Auto-generated method stub
+		
+	}
+	
+	private void aggiornaStatoOrdine() {
+	    System.out.println("\n--- Aggiorna stato ordine ---");
+	    int idOrdine = in.readInt("ID ordine: ");
+	    System.out.println("0) In elaborazione");
+	    System.out.println("1) Accettato");
+	    System.out.println("2) Spedito");
+	    System.out.println("3) Consegnato");
+	    int stato = in.readInt("Nuovo stato: ", 0, 3);
+	    vendorView.aggiornaStatoOrdine(idOrdine, stato);
+	    System.out.println("Stato dell'ordine aggiornato.");
 	}
 }

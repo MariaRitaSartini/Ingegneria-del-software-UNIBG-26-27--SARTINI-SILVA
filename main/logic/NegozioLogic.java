@@ -31,9 +31,13 @@ public class NegozioLogic {
 	String DB_REL_FILE = "database.db3";
 	String DB_URL = "jdbc:sqlite:" + DB_REL_FILE;
 	
-	// Unica istanza della classe
+	//UNICA ISTANZA DELLA CLASSE
     private static NegozioLogic instance;
+    
+    //LISTA DI NEGOZI CREATI
+    List<Negozio> negozi;
 	
+    //COSTRUTTORE
 	private NegozioLogic() {
 		
 		System.out.println("Creazione negozio");
@@ -55,6 +59,7 @@ public class NegozioLogic {
 	    }
 	    pl= ProdottoLogic.getInstance();
 	    ol= OrdineLogic.getInstance();
+	    negozi=new ArrayList<Negozio>();
 	}
 	
 	public static NegozioLogic getInstance() {
@@ -214,7 +219,14 @@ public class NegozioLogic {
 
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
+				
 				conn.close();
+				
+				for(int i=0; i<negozi.size(); i++) {
+					if(negozi.get(i).id==id) {
+						negozi.get(i).setNome(nuovoNome);
+					}
+				}
 				
 			} catch (SQLException e) {
 				e.printStackTrace();
@@ -233,6 +245,12 @@ public class NegozioLogic {
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
 				conn.close();
+				
+				for(int i=0; i<negozi.size(); i++) {
+					if(negozi.get(i).id==id) {
+						negozi.get(i).setCategoria((Categoria) categoria);
+					}
+				}
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -247,7 +265,14 @@ public class NegozioLogic {
 
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
+				
 				conn.close();
+				
+				for(int i=0; i<negozi.size(); i++) {
+					if(negozi.get(i).id==id) {
+						negozi.get(i).setEmail(nuovaEmail);
+					}
+				}
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -263,6 +288,12 @@ public class NegozioLogic {
 				Statement st = conn.createStatement();
 				st.executeUpdate(query);
 				conn.close();
+				
+				for(int i=0; i<negozi.size(); i++) {
+					if(negozi.get(i).id==id) {
+						negozi.get(i).setTelefono(nuovoTelefono);
+					}
+				}
 			} catch (SQLException e) {
 				e.printStackTrace();
 			}
@@ -343,6 +374,13 @@ public class NegozioLogic {
 	        ps.setInt(1, id);
 	        ps.executeUpdate();
 	        this.id--;
+	        
+	        for(int i=0; i<negozi.size(); i++) {
+	        	if(negozi.get(i).id==id) {
+	        		negozi.remove(i);
+	        		break;
+	        	}
+	        }
 
 	    } catch (SQLException e) {
 	        e.printStackTrace();

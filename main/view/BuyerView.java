@@ -13,25 +13,30 @@ public class BuyerView implements View{
 	Logic log;
 	
 	//ISTANZA DEL CLIENTE LOGGATO
-	public Cliente client;
+	public Cliente client;  //-> viene creato nella logica utente
 	
 	
 	//COSTRUTTORE
 	public BuyerView() {
 		log=Logic.getInstance();
-		client=new Cliente();
 	}
 	
 	//METODO DI REGISTRAZIONE AL SISTEMA
 	@Override
 	public void register(String name, String surname,String email, String address, String telefono, String username, String pw) {		
-		log.createCliente(this.client, name, surname, email, address, telefono, username, pw);
+		this.client= log.createCliente(this.client, name, surname, email, address, telefono, username, pw);
 	}
 	
-	//METODO DI LOG IN AL SISTEMA
 	@Override
-	public int logIn(String username, String pw) {
-		return log.login(username, pw);
+	public void logIn(String username, String pw) {
+		// TODO Auto-generated method stub
+	}
+
+	
+	//METODO DI LOG IN AL SISTEMA PER CLIENTE
+	public Cliente loginCliente(String username, String pw) {
+		this.client=log.loginCliente(username, pw);
+		return this.client;
 	}
 	
 	//METODO DI APERTURA AREA PERSONALE
@@ -99,12 +104,25 @@ public class BuyerView implements View{
 	
 	//METODO di VISUALIZZAZIONE CARRELLO
 	public void showCart() {
-		this.client.myChart.print();
+		log.printCarrello(client);
 	}
 	
 	//METODO di ACQUISTO del CARRELLO
-	public void buyChart() {
-		log.buyChart(client);
+	public void buyChart(String indirizzo) {
+		log.buyChart(client, indirizzo);
 	}
-
+	
+	//METODO DI MODIFICA INDIRIZZO ORDINE
+	public void modificaIndirizzoOrdine(int idOrdine, String nuovoIndirizzo) {
+	    if (log.getCliente(idOrdine) != client.id) {
+	        throw new IllegalArgumentException("Ordine non trovato");
+	    }
+	    log.setIndirizzo(idOrdine, nuovoIndirizzo);
+	}
+	
+	//GETTER DEGLI INDIRIZZI REGISTRATI DALL'UTENTE
+	public List<String> getIndirizzi() {
+	    return client.indirizzi; // adatta al nome vero del campo con la lista di indirizzi
+	}
+	
 }
