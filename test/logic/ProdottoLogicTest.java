@@ -1,4 +1,4 @@
-package Test;
+package logic;
 
 public class ProdottoLogicTest {
 
