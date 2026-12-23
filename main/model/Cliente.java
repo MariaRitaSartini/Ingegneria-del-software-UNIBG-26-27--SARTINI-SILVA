@@ -5,7 +5,7 @@ import java.util.List;
 
 public class Cliente extends Utente implements Observer{
 	
-	public String indirizzo;
+
 	public List<Prodotto> preferiti;
 	
 	//ISTANZA DEL CARRELLO
@@ -14,11 +14,14 @@ public class Cliente extends Utente implements Observer{
 	public Cliente(String nome, String cognome, String email, String indirizzo, String telefono, int id) {
 		super(nome, cognome, email, indirizzo, telefono, id);
 		myChart=new Carrello();
+		this.indirizzi=new ArrayList<String>();
 		this.preferiti=new ArrayList<Prodotto>();
 	}
 	
 	public Cliente() {
 		myChart= new Carrello();
+		this.indirizzi=new ArrayList<String>();
+		this.preferiti=new ArrayList<Prodotto>();
 	}
 	
 	public void setCliente(String nome, String cognome, String email, String indirizzo, String telefono, int id) {
@@ -39,9 +42,6 @@ public class Cliente extends Utente implements Observer{
 		this.pw=pw;
 	}
 	
-	public void setIndirizzo(String indirizzo) {
-	    this.indirizzo = indirizzo;
-	}
 
 	public void setId(int id) {
 	    this.id = id;

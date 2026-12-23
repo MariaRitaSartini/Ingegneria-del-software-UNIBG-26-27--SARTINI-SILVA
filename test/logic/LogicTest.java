@@ -225,7 +225,8 @@ class LogicTest {
 	@Test
 	void testModificaOrdine() {
 		Cliente c = new Cliente();
-		c.indirizzo = "Via Roma 1";
+		c.addIndirizzo("Via Roma 1");
+		c.addIndirizzo("Via Verdi 5");
 
 		logic.setStato(9, 2);
 		logic.setIndirizzo(9, "Via Po 2");
@@ -236,7 +237,7 @@ class LogicTest {
 
 		verify(logic.ol).setStato(9, 2);
 		verify(logic.ol).setIndirizzo(9, "Via Po 2");
-		verify(logic.ol).creaOrdine(c, 3, "Via Roma 1");
+		verify(logic.ol).creaOrdine(c, 3, "Via Verdi 5"); // l'ultimo indirizzo
 		verify(logic.ol).buyChart(c, "Via Po 2");
 		verify(logic.ol).aggiornamentoStato(3, 9);
 		verify(logic.ol).aggiornaIndirizzo(9, "Via Po 3");

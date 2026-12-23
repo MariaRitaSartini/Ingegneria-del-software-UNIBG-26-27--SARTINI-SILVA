@@ -408,7 +408,7 @@ public class Logic {
 		
 		//-----------------------METODO DI CREAZIONE DELL'ORDINE---------------------------------------
 		public void creaOrdine(Cliente c, int idNegozio) {
-			ol.creaOrdine(c, idNegozio, c.indirizzo);
+			ol.creaOrdine(c, idNegozio, c.indirizzi.get(c.indirizzi.size() - 1));
 		}
 		
 		//-------------------------METODO DI ACQUISTO DI UN CARRELLO-----------------------------------

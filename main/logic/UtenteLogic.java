@@ -234,72 +234,49 @@ public class UtenteLogic {
     
  //SET NOME
     public void setNome(int id, String nuovoNome) {
-    	boolean updated=false;
-    	
-    	String query = "UPDATE UTENTI SET NOME = '" + nuovoNome +
-                "' WHERE ID = " + id;
+    	String query = "UPDATE UTENTI SET NOME = ? WHERE ID = ?";
 
-		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+    	try (Connection conn = DriverManager.getConnection(DB_URL);
+    			PreparedStatement ps = conn.prepareStatement(query)) {
 
-			Statement st = conn.createStatement();
-			st.executeUpdate(query);
-			
-			conn.close();
-			
-			while(!updated) {
-	        	for(int i=0; i<clienti.size(); i++) {
-		        	if(clienti.get(i).id==id) {
-		        		clienti.get(i).setNome(nuovoNome);
-		        		updated=true;
-		        		break;
-		        	}
-		        }
-	        	for(int i=0; i<commercianti.size(); i++) {
-	        		if(commercianti.get(i).id==id) {
-	        			commercianti.get(i).setNome(nuovoNome);
-	        			updated=true;
-	        			break;
-	        		}		
-	        	}
-	        }
-			
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+    		ps.setString(1, nuovoNome);
+    		ps.setInt(2, id);
+    		ps.executeUpdate();
+
+    		for (Cliente c : clienti) {
+    			if (c.id == id) c.setNome(nuovoNome);
+    		}
+    		for (Commerciante c : commercianti) {
+    			if (c.id == id) c.setNome(nuovoNome);
+    		}
+
+    	} catch (SQLException e) {
+    		e.printStackTrace();
+    	}
     }
+
     
   //SET COGNOME
     public void setCognome(int id, String nuovoCognome) {
-    	boolean updated=false;
-    	String query = "UPDATE UTENTI SET COGNOME = '" + nuovoCognome +
-                "' WHERE ID = " + id;
+    	String query = "UPDATE UTENTI SET COGNOME = ? WHERE ID = ?";
 
-		try (Connection conn = DriverManager.getConnection(DB_URL);) {
+    	try (Connection conn = DriverManager.getConnection(DB_URL);
+    			PreparedStatement ps = conn.prepareStatement(query)) {
 
-			Statement st = conn.createStatement();
-			st.executeUpdate(query);
-			
-			conn.close();
-			
-			while(!updated) {
-	        	for(int i=0; i<clienti.size(); i++) {
-		        	if(clienti.get(i).id==id) {
-		        		clienti.get(i).setCognome(nuovoCognome);
-		        		updated=true;
-		        		break;
-		        	}
-		        }
-	        	for(int i=0; i<commercianti.size(); i++) {
-	        		if(commercianti.get(i).id==id) {
-	        			commercianti.get(i).setCognome(nuovoCognome);
-	        			updated=true;
-	        			break;
-	        		}		
-	        	}
-	        }
-		} catch (SQLException e) {
-			e.printStackTrace();
-		}
+    		ps.setString(1, nuovoCognome);
+    		ps.setInt(2, id);
+    		ps.executeUpdate();
+
+    		for (Cliente c : clienti) {
+    			if (c.id == id) c.setCognome(nuovoCognome);
+    		}
+    		for (Commerciante c : commercianti) {
+    			if (c.id == id) c.setCognome(nuovoCognome);
+    		}
+
+    	} catch (SQLException e) {
+    		e.printStackTrace();
+    	}
     }
     
   //SET EMAIL
@@ -524,6 +501,11 @@ public class UtenteLogic {
 				
 				 if (esiste) {
 				    System.out.println("Username già utilizzato!");
+				    
+				  //chiusura connessione 
+					conn.close();
+					
+					return null;
 				 } else {
 				    //query
 					String query= "INSERT INTO UTENTI "+"(NOME, COGNOME, EMAIL, DOMICILIO, TELEFONO, USERNAME, PASSWORD, ID) " +
@@ -538,21 +520,25 @@ public class UtenteLogic {
 				            id + "')";
 					st.executeUpdate(query);
 					System.out.println("Il tuo ID è: = "+ this.id);
+					
+					c=new Cliente();
+					clienti.add(c);
+					c.setCliente(name, surname, email, address, telefono, id);
+					c.setUsername(username);   
+					c.setPw(pw);
+					
+					//chiusura connessione 
+					conn.close();
+					
+					id++;
+					return c;
 			    }
 				  
-				
-				 
-				//chiusura connessione 
-				conn.close();
-				c=new Cliente();
-				clienti.add(c);
 				} catch (SQLException e) {
 				  System.out.println(e.getMessage());
 				}
-		c.setCliente(name, surname, email, address, telefono, id);
-		id++;
 		
-		return c;
+		return null;
 	}
 	
 	
@@ -570,6 +556,11 @@ public class UtenteLogic {
 			
 			 if (esiste) {
 			    System.out.println("Username già utilizzato!");
+			    
+			  //chiusura connessione 
+				conn.close();
+				
+				return null;
 			 } else {
 			    //query
 				String query= "INSERT INTO UTENTI "+"(NOME, COGNOME, EMAIL, DOMICILIO, TELEFONO, USERNAME, PASSWORD, ID) " +
@@ -584,23 +575,27 @@ public class UtenteLogic {
 			            id + "')";
 				st.executeUpdate(query);
 				System.out.println("Il tuo ID è: = "+ this.id);
+				
+				//CREAZIONE E INSERIMENTO DATI COMMERCIANTE
+				c=new Commerciante();
+				c.setCommerciante(name, surname, email, address, telefono, id);
+				c.setUsername(username);
+				c.setPw(pw);
+				commercianti.add(c);
+				
+				//chiusura connessione 
+				conn.close();
+				
+				id++;
+				return c;
+				
 		    }
-			 
-			//chiusura connessione 
-			conn.close();
-			c=new Commerciante();
-			commercianti.add(c);
-			
+	
 			} catch (SQLException e) {
 			  System.out.println(e.getMessage());
 			}
-		//INSERIMENTO DATI COMMERCIANTE
-		c.setCommerciante(name, surname, email, address, telefono, id);
-		c.setUsername(username);
-		c.setPw(pw);
 		
-		id++;
-		return c;
+		return null;
 		
 	}
 	
@@ -714,8 +709,6 @@ public class UtenteLogic {
 	//-----------------------------------------------------------------------------------------
 	public void eliminaUtente(int idUtente) {
 	    nl.eliminaProprietario(idUtente);
-	    
-	    boolean deleted=false;
 
 	    String query = "DELETE FROM UTENTI WHERE ID = ?";
 
@@ -729,13 +722,11 @@ public class UtenteLogic {
 	        for(int i=0; i<clienti.size(); i++) {
 		       	if(clienti.get(i).id==idUtente) {
 		       		clienti.remove(i);
-		       		deleted=true;
 		       	}
 		       }
 	        for(int i=0; i<commercianti.size(); i++) {
 	        	if(commercianti.get(i).id==idUtente) {
 	        		commercianti.remove(i);
-	        		deleted=true;
 	        	}		
 	        }
 

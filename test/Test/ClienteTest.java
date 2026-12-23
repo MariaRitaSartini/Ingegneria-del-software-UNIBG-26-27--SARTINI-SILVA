@@ -57,13 +57,13 @@ class ClienteTest {
 		assertEquals("mrossi", cliente.getUsername());
 	}
 
-	/** Verifica l'impostazione dell'indirizzo singolo. */
+	/** Verifica l'aggiunta di un indirizzo alla lista. */
 	@Test
-	void testSetIndirizzo() {
-		cliente.setIndirizzo("Via Po 2");
-		assertEquals("Via Po 2", cliente.indirizzo);
+	void testAddIndirizzo() {
+		cliente.addIndirizzo("Via Po 2");
+		assertEquals(List.of("Via Roma 1", "Via Po 2"), cliente.indirizzi);
 	}
-
+	
 	/** Verifica l'impostazione dell'identificativo. */
 	@Test
 	void testSetId() {

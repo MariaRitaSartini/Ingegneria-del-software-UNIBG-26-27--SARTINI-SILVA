@@ -282,10 +282,12 @@ public class OrdineLogic {
 					}
 			//CREAZIONE DEI DETTAGLI
 			for (Map.Entry<Integer, Integer> elemento : c.myChart.prodotti.entrySet()) {
-			    int chiave = elemento.getKey();  //ID DEL PRODOTTO
-			    int valore = elemento.getValue();  //QUANTITA' ACQUISTATA DEL PRODOTTO
-			    double prezzo= pl.getPrezzo(chiave);
-			    dl.creaDettaglio(this.id, chiave, valore, prezzo);
+			    int chiave = elemento.getKey();
+			    int valore = elemento.getValue();
+			    if (pl.getIdNeg(chiave) == idNegozio) {   
+			        double prezzo = pl.getPrezzo(chiave);
+			        dl.creaDettaglio(this.id, chiave, valore, prezzo);
+			    }
 			}
 			
 			id++;
@@ -303,13 +305,11 @@ public class OrdineLogic {
 		    int valore = elemento.getValue();    //QUANTITA' ACQUISTATA DEL PRODOTTO
 		    double prezzo= pl.getPrezzo(chiave); //PREZZO
 		    int i=pl.getIdNeg(chiave);           //ID DEL NEGOZIO
-		    if(idNegozi.contains(i)) {
-		    	int idOrdine=getId(i);
-		    	dl.creaDettaglio(idOrdine, chiave, valore, prezzo);
-		    }else {
-		    	idNegozi.add(i);
-		    	creaOrdine(c, i, indirizzo);
-		    }
+		    
+	        if (!idNegozi.contains(i)) {
+	            idNegozi.add(i);
+	            creaOrdine(c, i, indirizzo);
+	        }
 		}
 	}
 
@@ -350,27 +350,29 @@ public class OrdineLogic {
 	//---------------------------MODIFICA INDIRIZZO DI CONSEGNA------------------------------------
 	//---------------------------------------------------------------------------------------------
 	public void aggiornaIndirizzo(int idOrdine, String indirizzo) {
-		try {
-			Connection conn = DriverManager.getConnection(DB_URL); 
+		if(getStato(idOrdine)!=3) {
+			try {
+				Connection conn = DriverManager.getConnection(DB_URL); 
 					
-			//query
-			String query = "UPDATE ORDINE SET INDIRIZZO = '"+indirizzo+"' WHERE ID_ORDINE = "+idOrdine;
+				//query
+				String query = "UPDATE ORDINE SET INDIRIZZO = '"+indirizzo+"' WHERE ID_ORDINE = "+idOrdine;
 
 			
-			Statement st = conn.createStatement();
-			st.executeUpdate(query);
+				Statement st = conn.createStatement();
+				st.executeUpdate(query);
 				 
-			//chiusura connessione 
-			conn.close();
+				//chiusura connessione 
+				conn.close();
 			
-			for(int i=0; i<ordini.size(); i++) {
-				if(ordini.get(i).id==idOrdine) {
-					ordini.get(i).setAddress(indirizzo);
+				for(int i=0; i<ordini.size(); i++) {
+					if(ordini.get(i).id==idOrdine) {
+						ordini.get(i).setAddress(indirizzo);
+					}
 				}
-			}
 				
-			} catch (SQLException e) {
-			  System.out.println(e.getMessage());
+				} catch (SQLException e) {
+					System.out.println(e.getMessage());
+				}
 			}
 	}
 	
