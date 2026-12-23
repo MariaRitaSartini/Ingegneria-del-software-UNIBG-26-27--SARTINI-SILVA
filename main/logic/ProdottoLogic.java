@@ -191,6 +191,16 @@ public class ProdottoLogic {
 		}
 		return result;
 	}
+	
+	//GET PRODOTTO FROM ID
+	public Prodotto getProdotto(int idProdotto) {
+		for(int i=0; i<prodotti.size(); i++) {
+			if(prodotti.get(i).id==idProdotto) {
+				return prodotti.get(i);
+			}
+		}
+		return null;
+	}
 		
 	
 	//SETTER

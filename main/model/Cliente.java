@@ -1,11 +1,12 @@
 package model;
 
-public class Cliente extends Utente{
+import java.util.ArrayList;
+import java.util.List;
+
+public class Cliente extends Utente implements Observer{
 	
-	public String username;
-	String pw;
 	public String indirizzo;
-	public int id;
+	public List<Prodotto> preferiti;
 	
 	//ISTANZA DEL CARRELLO
 	public Carrello myChart;
@@ -13,6 +14,7 @@ public class Cliente extends Utente{
 	public Cliente(String nome, String cognome, String email, String indirizzo, String telefono, int id) {
 		super(nome, cognome, email, indirizzo, telefono, id);
 		myChart=new Carrello();
+		this.preferiti=new ArrayList<Prodotto>();
 	}
 	
 	public Cliente() {
@@ -26,6 +28,7 @@ public class Cliente extends Utente{
 		this.indirizzi.add(indirizzo);
 		this.telefono=telefono;
 		this.id=id;
+		this.preferiti=new ArrayList<Prodotto>();
 	}
 	
 	public void setUsername(String username){
@@ -42,6 +45,30 @@ public class Cliente extends Utente{
 
 	public void setId(int id) {
 	    this.id = id;
+	}
+	
+	//AGGIUNTA PRODOTTO AI PREFERITI
+	public void addFavourite(Prodotto p) {
+		this.preferiti.add(p);
+		p.addObserver(this);
+	}
+		
+	//RIMUOVI PRODOTTO DAI PREFERITI
+	public void removeFavourite(Prodotto p) {
+		p.removeObserver(this);
+		for(int i=0; i<preferiti.size(); i++) {
+			if(preferiti.get(i).equals(p)) {
+				this.preferiti.remove(i);
+				break;
+			}
+		}
+	}
+		
+	//METODO OBSERVER
+	@Override
+	public void update(EventoProdotto e) {
+		System.out.println("Ciao " + nome + ", " + e.prodotto.getNome()
+                + ": " + e.messaggio);
 	}
 
 }

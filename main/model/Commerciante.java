@@ -26,11 +26,11 @@ public class Commerciante extends Utente{
 	}
 	
 	public void setUsername(String username){
-		username=username;
+		this.username=username;
 	}
 	
 	public void setPw(String pw) {
-	    pw=pw;
+	    this.pw=pw;
 	}
 	
 	public void setIdNegozio(int id){

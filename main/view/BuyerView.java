@@ -6,6 +6,7 @@ import java.util.Scanner;
 
 import logic.Logic;
 import model.Cliente;
+import model.Prodotto;
 
 public class BuyerView implements View{
 	
@@ -123,6 +124,16 @@ public class BuyerView implements View{
 	//GETTER DEGLI INDIRIZZI REGISTRATI DALL'UTENTE
 	public List<String> getIndirizzi() {
 	    return client.indirizzi; // adatta al nome vero del campo con la lista di indirizzi
+	}
+	
+	//METODO AGGIUNTA PREFERITI
+	public void addFavourite(int idProdotto) {
+		log.addFavourite(client, idProdotto);
+	}
+	
+	//METODO RIMOZIONE PREFERITI
+	public void removeFavourite(int idProdotto) {
+		log.removeFavourite(client, idProdotto);
 	}
 	
 }

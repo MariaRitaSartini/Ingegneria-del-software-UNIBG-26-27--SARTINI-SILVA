@@ -15,6 +15,7 @@ import model.Categoria;
 import model.Cliente;
 import model.Commerciante;
 import model.Operazioni;
+import model.Prodotto;
 
 public class Logic {
 	
@@ -161,6 +162,18 @@ public class Logic {
 	//------------------------METODO DI STAMPA CARRELLO----------------------------------------
 	public void printCarrello(Cliente c) {
 		ul.printCarrello(c);
+	}
+	
+	//------------------METODO DI AGGIUNTA PRODOTTO PREFERITO----------------------------------
+	public void addFavourite(Cliente c, int idProdotto) {
+		Prodotto p=pl.getProdotto(idProdotto);
+		ul.addFavourite(c, p);
+	}
+	
+	//------------------METODO DI RIMOZIONE PRODOTTO PREFERITO----------------------------------
+	public void removeFavourite(Cliente c, int idProdotto) {
+		Prodotto p=pl.getProdotto(idProdotto);
+		ul.removeFavourite(c, p);
 	}
 	
 //-------------------------------------------------------------------------------------------------

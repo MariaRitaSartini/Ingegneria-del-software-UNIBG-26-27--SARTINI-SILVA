@@ -6,13 +6,14 @@ import java.util.Objects;
 
 public abstract class Utente {
 	public int id;
-	String nome;
-	String cognome;
-	String email;
+	public String nome;
+	public String cognome;
+	public String email;
 	public List<String> indirizzi;
-	String telefono;
+	public String telefono;
 	public String username;
-	String pw;
+	public String pw;
+	public List<Prodotto> preferiti;
 	
 	public Utente() {} 
 	
@@ -25,6 +26,42 @@ public abstract class Utente {
 		this.telefono=telefono;
 		this.id=id;
 	}
+	
+	//GETTER 
+	
+	public int getId() {
+		return id;
+	}
+
+	public String getNome() {
+		return nome;
+	}
+
+	public String getCognome() {
+		return cognome;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public List<String> getIndirizzi() {
+		return indirizzi;
+	}
+
+	public String getTelefono() {
+		return telefono;
+	}
+
+	public String getUsername() {
+		return username;
+	}
+
+	public String getPw() {
+		return pw;
+	}
+	
+	//SETTER
 	
 	public void setNome(String nuovoNome) {
 		this.nome=nuovoNome;
@@ -39,7 +76,7 @@ public abstract class Utente {
 	}
 	
 	public void setTelefono(String nuovoTelefono) {
-		this.email=nuovoTelefono;
+		this.telefono=nuovoTelefono;
 	}
 	
 	

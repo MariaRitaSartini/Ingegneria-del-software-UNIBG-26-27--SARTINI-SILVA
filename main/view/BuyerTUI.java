@@ -38,7 +38,9 @@ public class BuyerTUI extends BaseTUI {
 			System.out.println("7) Acquista il carrello");
 			System.out.println("0) Logout");
 			System.out.println("8) Modifica indirizzo di consegna di un ordine");
-			int choice = in.readInt("Scelta: ", 0, 8);
+			System.out.println("9) Aggiungi prodotto ai preferiti");
+			System.out.println("10) Rimuovi prodotto dai preferiti");
+			int choice = in.readInt("Scelta: ", 0, 10);
 
 			try {
 				switch (choice) {
@@ -74,6 +76,18 @@ public class BuyerTUI extends BaseTUI {
 				case 8:
 				    modificaIndirizzoOrdine();
 					break;
+				case 9: {
+				    int idProdotto = in.readInt("ID prodotto da aggiungere ai preferiti: ");
+				    buyerView.addFavourite(idProdotto);
+				    System.out.println("Prodotto aggiunto ai preferiti.");
+				    break;
+				}
+				case 10: {
+				    int idProdotto = in.readInt("ID prodotto da rimuovere dai preferiti: ");
+				    buyerView.removeFavourite(idProdotto);
+				    System.out.println("Prodotto rimosso dai preferiti.");
+				    break;
+				}
 				default:
 					logout = true;
 				}

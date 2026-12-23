@@ -20,6 +20,7 @@ import model.Commerciante;
 //la creazione di un nuovo oggetto di tipo Utente e passa gli attributi al db
 //per aggiunta di una riga.
 import model.Operazioni;
+import model.Prodotto;
 
 //creazione con SINGLETON
 
@@ -820,6 +821,20 @@ public class UtenteLogic {
 
 			    System.out.println("ARTICOLO: " +nomeArticolo+ "               UNITA' " + valore);
 			}
+		}
+		
+	//-----------------------------------------------------------------------------------------
+	//-----------------------METODO DI AGGIUNTA PRODOTTI AI PREFERITI--------------------------
+	//-----------------------------------------------------------------------------------------
+		public void addFavourite(Cliente c, Prodotto p) {
+			c.addFavourite(p);
+		}
+		
+	//-----------------------------------------------------------------------------------------
+	//----------------------METODO DI RIMOZIONE PRODOTTI AI PREFERITI--------------------------
+	//-----------------------------------------------------------------------------------------
+		public void removeFavourite(Cliente c, Prodotto p) {
+			c.removeFavourite(p);
 		}
 
 }
