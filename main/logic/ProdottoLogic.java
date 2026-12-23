@@ -382,11 +382,14 @@ public class ProdottoLogic {
 			}else if(op == Operazioni.RESTOCK) {
 				query = "UPDATE PRODOTTO " +
 		                   "SET QUANTITA = QUANTITA + " + unit +
-		                   " WHERE ID = " + id +
-		                   " AND QUANTITA >= " + unit;
+		                   " WHERE ID = " + id ;
 			}
 			Statement st = conn.createStatement();
-			st.executeUpdate(query);
+			int righe = st.executeUpdate(query);
+			Prodotto p = getProdotto(id);
+			if (righe > 0 && p != null) {
+			    p.setQuantity(op, unit);
+			}
 				 
 			//chiusura connessione 
 			conn.close();
@@ -409,7 +412,6 @@ public class ProdottoLogic {
 
 	        ps.setInt(1, id);
 	        ps.executeUpdate();
-	        this.id--;
 	        
 	        for(int i=0; i<prodotti.size(); i++) {
 	        	if(prodotti.get(i).id==id) {

@@ -78,7 +78,7 @@ public class OrdineLogic {
 			res=s.executeQuery(query);
 			
 			if (res.next()) {
-			    idOrdine=res.getInt("ID_NEGOZIO");
+			    idOrdine=res.getInt("ID_ORDINE");
 			}
 				 
 			//chiusura connessione 
@@ -98,12 +98,14 @@ public class OrdineLogic {
 					
 			//query
 			String query= "SELECT * FROM ORDINE WHERE ID_ORDINE ="+id;
+			
 			ResultSet res;
 			Statement s=conn.createStatement();
 			res=s.executeQuery(query);
 				
 			if (res.next()) {
-			    data=(Date) res.getObject("DATA");
+				String string = res.getString("DATA");                       
+				data = string == null ? null : java.sql.Date.valueOf(string);    
 			}
 			 
 			//chiusura connessione 
@@ -190,7 +192,7 @@ public class OrdineLogic {
 		return idCliente;
 	}
 	
-	//GET ID CLIENTE
+	//GET ID NEGOZIO
 	public int getNegozio(int id) {
 		int idNegozio=-1;
 		try {
@@ -219,7 +221,7 @@ public class OrdineLogic {
 	//SET STATO
     public void setStato(int id, int nuovoStato) {
     	String query = "UPDATE ORDINE SET STATO = " + nuovoStato +
-                " WHERE ID = " + id;
+                " WHERE ID_ORDINE = " + id;
 
 		try (Connection conn = DriverManager.getConnection(DB_URL);) {
 
@@ -233,8 +235,8 @@ public class OrdineLogic {
     
     //SET INDIRIZZO
     public void setIndirizzo(int id, String nuovoAddress) {
-    	String query = "UPDATE ORDINE SET INDIRIZZO = " + nuovoAddress +
-                " WHERE ID = " + id;
+    	String query = "UPDATE ORDINE SET INDIRIZZO = '" + nuovoAddress +
+                "' WHERE ID_ORDINE = " + id;
 
 		try (Connection conn = DriverManager.getConnection(DB_URL);) {
 
@@ -251,6 +253,7 @@ public class OrdineLogic {
 	//---------------------------------------------------------------------------------------------
 	public void creaOrdine(Cliente c, int idNegozio, String indirizzo) {
 		//AGGIUNTA NEL DATABASE
+		data = new java.sql.Date(System.currentTimeMillis());
 			try {
 					Connection conn = DriverManager.getConnection(DB_URL); 
 							
@@ -351,7 +354,7 @@ public class OrdineLogic {
 			Connection conn = DriverManager.getConnection(DB_URL); 
 					
 			//query
-			String query = "UPDATE ORDINE SET INDIRIZZO = "+indirizzo+" WHERE ID_ORDINE = "+idOrdine;
+			String query = "UPDATE ORDINE SET INDIRIZZO = '"+indirizzo+"' WHERE ID_ORDINE = "+idOrdine;
 
 			
 			Statement st = conn.createStatement();

@@ -738,7 +738,6 @@ public class UtenteLogic {
 	        		deleted=true;
 	        	}		
 	        }
-	        id--;
 
 	    } catch (SQLException e) {
 	        e.printStackTrace();
