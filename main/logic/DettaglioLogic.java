@@ -104,7 +104,7 @@ public class DettaglioLogic {
 			Connection conn = DriverManager.getConnection(DB_URL); 
 						
 			//query
-			String query= "SELECT PREZZO_ACQUISTO FROM DETTAGLIO WHERE ID_ORDINE = " + idOrdine +
+			String query= "SELECT PREZZO_ACQUISTO FROM DETTAGLIO_ORDINE WHERE ID_ORDINE = " + idOrdine +
 		               " AND ID_PRODOTTO = " + idProdotto;
 			ResultSet res;
 			Statement s=conn.createStatement();
