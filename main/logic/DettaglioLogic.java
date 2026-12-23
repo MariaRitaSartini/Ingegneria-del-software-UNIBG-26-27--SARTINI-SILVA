@@ -78,7 +78,7 @@ public class DettaglioLogic {
 			Connection conn = DriverManager.getConnection(DB_URL); 
 					
 			//query
-			String query= "SELECT QUANTITA FROM DETTAGLIO WHERE ID_ORDINE = " + idOrdine +
+			String query= "SELECT QUANTITA FROM DETTAGLIO_ORDINE WHERE ID_ORDINE = " + idOrdine +
 		               " AND ID_PRODOTTO = " + idProdotto;
 			ResultSet res;
 			Statement s=conn.createStatement();
@@ -104,14 +104,14 @@ public class DettaglioLogic {
 			Connection conn = DriverManager.getConnection(DB_URL); 
 						
 			//query
-			String query= "SELECT PREZZO_ACQUISTO FROM DETTAGLIO WHERE ID_ORDINE = " + idOrdine +
+			String query= "SELECT PREZZO_ACQUISTO FROM DETTAGLIO_ORDINE WHERE ID_ORDINE = " + idOrdine +
 		               " AND ID_PRODOTTO = " + idProdotto;
 			ResultSet res;
 			Statement s=conn.createStatement();
 			res=s.executeQuery(query);
 					
 			if (res.next()) {
-			    prezzo=res.getInt("PREZZO_ACQUISTO");
+			    prezzo=res.getDouble("PREZZO_ACQUISTO");
 			}
 					 
 			//chiusura connessione 

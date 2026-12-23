@@ -725,21 +725,19 @@ public class UtenteLogic {
 	        ps.setInt(1, idUtente);
 	        ps.executeUpdate();
 	        
-	        while(!deleted) {
-	        	for(int i=0; i<clienti.size(); i++) {
-		        	if(clienti.get(i).id==idUtente) {
-		        		clienti.remove(i);
-		        		deleted=true;
-		        	}
-		        }
-	        	for(int i=0; i<commercianti.size(); i++) {
-	        		if(commercianti.get(i).id==idUtente) {
-	        			commercianti.remove(i);
-	        			deleted=true;
-	        		}		
-	        	}
+	        
+	        for(int i=0; i<clienti.size(); i++) {
+		       	if(clienti.get(i).id==idUtente) {
+		       		clienti.remove(i);
+		       		deleted=true;
+		       	}
+		       }
+	        for(int i=0; i<commercianti.size(); i++) {
+	        	if(commercianti.get(i).id==idUtente) {
+	        		commercianti.remove(i);
+	        		deleted=true;
+	        	}		
 	        }
-	        id--;
 
 	    } catch (SQLException e) {
 	        e.printStackTrace();

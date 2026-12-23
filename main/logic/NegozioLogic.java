@@ -79,7 +79,7 @@ public class NegozioLogic {
 			 Connection conn = DriverManager.getConnection(DB_URL);
 				 
 			 //query
-			 String query="SELECT * FROM NEGOZI WHERE ID_NEGOZIO = "+id;
+			 String query="SELECT * FROM NEGOZI WHERE NOME = '"+nome+"'";
 			 ResultSet res;
 			 Statement s=conn.createStatement();
 			 res=s.executeQuery(query);
@@ -238,7 +238,7 @@ public class NegozioLogic {
 	    	String nuovaCat=null;
 	    	nuovaCat=categoria.toString();
 	    	String query = "UPDATE NEGOZI SET CATEGORIA = '" + nuovaCat +
-	                "' WHERE ID = " + id;
+	                "' WHERE ID_NEGOZIO = " + id;
 
 			try (Connection conn = DriverManager.getConnection(DB_URL);) {
 
@@ -259,7 +259,7 @@ public class NegozioLogic {
 	  //SET EMAIL
 	    public void setEmail(int id, String nuovaEmail) {
 	    	String query = "UPDATE NEGOZI SET EMAIL = '" + nuovaEmail +
-	                "' WHERE ID = " + id;
+	                "' WHERE ID_NEGOZIO = " + id;
 
 			try (Connection conn = DriverManager.getConnection(DB_URL);) {
 
@@ -281,7 +281,7 @@ public class NegozioLogic {
 	  //SET TELEFONO
 	    public void setTelefono(int id, String nuovoTelefono) {
 	    	String query = "UPDATE NEGOZI SET TELEFONO = '" + nuovoTelefono +
-	                "' WHERE ID = " + id;
+	                "' WHERE ID_NEGOZIO = " + id;
 
 			try (Connection conn = DriverManager.getConnection(DB_URL);) {
 
@@ -302,7 +302,7 @@ public class NegozioLogic {
 	  //SET ID PROPRIETARIO
 	    public void setProprietario(int id, int nuovoId) {
 	    	String query = "UPDATE NEGOZI SET ID_PROPRIETARIO = " +nuovoId+
-	                " WHERE ID = " + id;
+	                " WHERE ID_NEGOZIO = " + id;
 
 			try (Connection conn = DriverManager.getConnection(DB_URL);) {
 
@@ -343,6 +343,8 @@ public class NegozioLogic {
 			//chiusura connessione 
 			conn.close();
 			
+			negozi.add(c.myNegozio);
+			
 			c.myNegozio.setNegozio(nome, cat, email, telefono);
 			} catch (SQLException e) {
 			  System.out.println(e.getMessage());
@@ -373,7 +375,6 @@ public class NegozioLogic {
 
 	        ps.setInt(1, id);
 	        ps.executeUpdate();
-	        this.id--;
 	        
 	        for(int i=0; i<negozi.size(); i++) {
 	        	if(negozi.get(i).id==id) {
@@ -412,7 +413,6 @@ public class NegozioLogic {
 	    // qui la connessione è già chiusa: posso chiamare eliminaNegozio senza problemi
 	    for (int idNegozio : negozi) {
 	        this.eliminaNegozio(idNegozio);
-	        this.id--;
 	    }
 	}
 

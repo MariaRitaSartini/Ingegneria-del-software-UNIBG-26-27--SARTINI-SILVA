@@ -25,6 +25,7 @@ public abstract class Utente {
 		this.indirizzi.add(indirizzo);
 		this.telefono=telefono;
 		this.id=id;
+		this.indirizzi=new ArrayList<String>();
 	}
 	
 	//GETTER 
